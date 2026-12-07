@@ -1,66 +1,20 @@
-// Your Team ID. See `Documentation/iOSDevelopment.md` for help finding this.
+// Optional: sign the builds Xcode makes with your own certificate instead of an
+// ad-hoc signature. Copy this file to CodeSigning.xcconfig, which git ignores,
+// and fill in the values. DartBox uses no restricted entitlements, so no
+// provisioning profile is needed. See Documentation/MacDevelopment.md.
+// (scripts/build_from_source.sh does not read this file: use its --team and
+// --identity options instead.)
+
+// Your Team ID, shown in your Apple Developer account.
 DEVELOPMENT_TEAM = XYZ0123456
 
-// Prefix of unique bundle IDs registered to you in Apple Developer Portal.
-// You need to register:
-//   - com.myuniquename.UTM
-//   - com.myuniquename.UTM.iOSHelper (iOS)
-//   - com.myuniquename.UTM-SE.iOSHelper (iOS)
-//   - com.myuniquename.QEMUHelper (macOS)
-//   - com.myuniquename.QEMULauncher (macOS)
-PRODUCT_BUNDLE_PREFIX = com.myuniquename
+// Prefix of the bundle identifiers, for example com.yourname.dartbox. The app
+// is PREFIX.DartBox, its app group TEAMID.PREFIX.DartBox.
+PRODUCT_BUNDLE_PREFIX = com.yourname.dartbox
 
-// Set to YES if you have a valid paid Apple Developer account
-DEVELOPER_ACCOUNT_PAID = NO
-
-// Set to YES if you have access to VM entitlements in your account
-DEVELOPER_ACCOUNT_VM_ACCESS = NO
-
-// Name of the iOS development signing certificate, you probably do not need
-// to change this.
-CODE_SIGN_IDENTITY_IOS = Apple Development
-
-// The values below are specific to macOS development. If you do not define
-// these keys, the build will default to ad-hoc signing. You will need to
-// follow `Documentation/MacDevelopment.md` to disable library verification and
-// remove unsupported entitlements.
-
-// Name of the macOS development signing certificate. Comment out this line to
-// use ad-hoc signing.
+// Name of the macOS signing certificate. Comment out this line to sign ad-hoc.
 CODE_SIGN_IDENTITY_MAC = Apple Development
 
-// Create a Mac provisioning profile for com.myuniquename.UTM with the
-// Hypervisor entitlements and get its UUID. If you do not have access to these
-// entitlements, comment out the line and delete the following entitlements
-//   - com.apple.vm.device-access
-// from the following file
-//   - Platform/macOS/macOS.entitlements
-PROVISIONING_PROFILE_SPECIFIER_MAC = 00000000-1111-2222-3333-444444444444
-
-// Create a Mac provisioning profile for com.myuniquename.QEMUHelper with the
-// Hypervisor entitlements and get its UUID. If you do not have access to these
-// entitlements, comment out the line and delete the following entitlements
-//   - com.apple.vm.networking
-// from the following file
-//   - QEMUHelper/QEMUHelper.entitlements
-PROVISIONING_PROFILE_SPECIFIER_HELPER = 00000000-1111-2222-3333-555555555555
-
-// Create a Mac provisioning profile for com.myuniquename.QEMULauncher with the
-// Hypervisor entitlements and get its UUID. If you do not have access to these
-// entitlements, comment out the line and delete the following entitlements
-//   - com.apple.vm.networking
-// from the following file
-//   - QEMULauncher/QEMULauncher.entitlements
-PROVISIONING_PROFILE_SPECIFIER_LAUNCHER = 00000000-1111-2222-3333-555555555555
-
-// If you are signed in to your developer account on Xcode, leave this as is
-// Otherwise, change it to 'Manual' and fill in the profile specifiers below
-CODE_SIGN_STYLE_IOS = Automatic
-
-// If using manual iOS signing, fill the profile specifiers for each app and
-// for the helper extension embedded in UTM and UTM SE
-PROVISIONING_PROFILE_SPECIFIER_IOS = 
-PROVISIONING_PROFILE_SPECIFIER_SE = 
-PROVISIONING_PROFILE_SPECIFIER_REMOTE = 
-PROVISIONING_PROFILE_SPECIFIER_IOS_HELPER = 
-PROVISIONING_PROFILE_SPECIFIER_SE_HELPER = 
+// YES signs with the entitlement files that include the app group of your
+// team; NO signs with the *-unsigned.entitlements files.
+DEVELOPER_ACCOUNT_VM_ACCESS = YES

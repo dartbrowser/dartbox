@@ -1,111 +1,52 @@
-# macOS Development
+# macOS development
 
-Because UTM is a sand-boxed Mac app, there are a few extra steps needed for a proper development environment.
-
-## Getting the Source
-
-Make sure you perform a recursive clone to get all the submodules:
-```sh
-git clone --recursive https://github.com/utmapp/UTM.git
-```
-
-Alternatively, run the following after cloning if you did not do a recursive clone.
-```sh
-git submodule update --init --recursive
-```
+DartBox is a sandboxed Mac app built from UTM's Xcode project. To build it once, follow
+[Building from source](BuildFromSource.md). This page covers working on the code.
 
 ## Dependencies
 
-The easy way is to get the prebuilt dependencies from [GitHub Actions][1]. Pick the latest release and download all of the `Sysroot-macos-*` artifacts. You need to be logged in to GitHub to download artifacts. If you only intend to run locally, it is alright to just download the sysroot for your architecture. After downloading the prebuilt artifacts of your choice, extract them to the root directory where you cloned the repository.
+Get the dependencies for your architecture with `./scripts/build_from_source.sh`, which puts
+them in `sysroot-macOS-arm64` or `sysroot-macOS-x86_64` at the root of the source tree, or
+build them directly:
 
-To build UTM, make sure you have the latest version of Xcode installed.
+```sh
+./scripts/build_dependencies.sh -p macos -a arm64
+```
 
-### Building Dependencies (Advanced)
-
-If you want to build the dependencies yourself, it is highly recommended that you start with a fresh macOS VM. This is because some of the dependencies attempt to use `/usr/local/lib` even though the architecture does not match. Certain installed packages like `libusb`, `gawk`, and `cmake` will break the build.
-
-1. Install Xcode command line and [Homebrew][1]
-2. Install the following build prerequisites
-    ```sh
-    brew install bison pkg-config gettext glib-utils libgpg-error nasm meson
-    ```
-    
-    ```sh
-    pip3 install six pyparsing
-    ```
-    
-    Make sure to add `bison` to your `$PATH` environment variable!
-    
-    ```sh
-    export PATH=/usr/local/opt/bison/bin:/opt/homebrew/opt/bison/bin:$PATH
-    ```
-3. Run
-    ```sh
-    ./scripts/build_dependencies.sh -p macos -a ARCH
-    ```
-    where `ARCH` is either `arm64` or `x86_64`.
-
-If you want to build universal binaries, you need to run `build_dependencies.sh` for both `arm64` and `x86_64` and then run
+For universal binaries, build both architectures and combine them:
 
 ```sh
 ./scripts/pack_dependencies.sh . macos arm64 x86_64
 ```
 
-If you are developing QEMU and wish to pass in a custom path to QEMU, you can use the `-q PATH_TO_QEMU_SOURCE` option to `build_dependencies.sh`. Note that you need to use a UTM compatible fork of QEMU.
+If you are developing QEMU, pass `-q PATH_TO_QEMU_SOURCE` to `build_dependencies.sh`; it must
+be a UTM compatible fork of QEMU.
 
-## Building UTM
-
-### Command Line
-
-You can build UTM with the script:
+## Building
 
 ```sh
-./scripts/build_utm.sh -t TEAMID -k macosx -s macOS -a ARCH -o /path/to/output/directory
+./scripts/build_utm.sh -k macosx -s macOS -a arm64 -o build/DartBox
+./scripts/sign_mac.sh build/DartBox.xcarchive build
 ```
 
-`ARCH` can be `x86_64` or `arm64` or `"arm64 x86_64"` (quotes are required) for a universal binary. The built artifact is an unsigned `.xcarchive` which you can use with the package tool (see below).
+`build_utm.sh` writes an archive, `build/DartBox.xcarchive`, and `sign_mac.sh` signs the app
+in it for your Mac as `build/DartBox.app`. Add `-a "arm64 x86_64"` for a universal build.
 
-`TEAMID` is optional and only used if you are going to sign it.
+## Xcode
 
-### Packaging
+Open `UTM.xcodeproj` and run the `macOS` scheme. Xcode signs with the unsigned entitlement
+files (`*-unsigned.entitlements`) unless a `CodeSigning.xcconfig` sets
+`DEVELOPER_ACCOUNT_VM_ACCESS = YES`; see `CodeSigning.xcconfig.sample`. Both sets work for
+DartBox, which uses no restricted entitlements.
 
-Artifacts built with `build_utm.sh` (includes GitHub Actions artifacts) must be re-signed before it can be used. To properly use all features, you must be a paid Apple Developer with access to a provisioning profile with the Hypervisor entitlements. However, non-registered developers can build "unsigned" packages which lack certain features (such as USB and network bridging support).
+Due to a macOS bug, the app may crash when a virtual machine starts with the debugger
+attached. Start DartBox without the debugger, start a virtual machine, then attach with
+Debug → Attach to Process; later virtual machines start normally.
 
-#### Unsigned packages
+## Tests
 
 ```sh
-./scripts/package_mac.sh unsigned /path/to/UTM.xcarchive /path/to/output
+sh Tests/Static/run_all.sh    # static checks
+./scripts/test_utm.sh         # unit tests
+./scripts/test_utm.sh -v      # with tests that start virtual machines
 ```
-where `/path/to/output` is an existing directory.
-
-This builds `UTM.dmg` in `/path/to/output` which can be installed to `/Applications`.
-
-#### Signed packages
-
-```sh
-./scripts/package_mac.sh developer-id /path/to/UTM.xcarchive /path/to/output TEAM_ID PROFILE_UUID HELPER_PROFILE_UUID LAUNCHER_PROFILE_UUID
-```
-where `/path/to/output` is an existing directory.
-
-To build a signed package, you need to be a registered Apple Developer. From the developer portal, create a certificate for "Developer ID Application" (and install it into your Keychain). Also create three provisioning profiles with that certificate with Hypervisor entitlements (you need to manually request these entitlements and be approved by Apple) for UTM, QEMUHelper, and QEMULauncher. `TEAM_ID` should be the same as in the certificate, `PROFILE_UUID` should be the UUID of the profile installed by Xcode (open the profile in Xcode), and `HELPER_PROFILE_UUID` is the UUID of a separate profile for the XPC helper. `LAUNCHER_PROFILE_UUID` is the UUID of a profile for the launcher.
-
-Once properly signed, you can ask Apple to notarize the DMG.
-
-#### Mac App Store
-
-```sh
-./scripts/package_mac.sh app-store /path/to/UTM.xcarchive /path/to/output TEAM_ID PROFILE_UUID HELPER_PROFILE_UUID LAUNCHER_PROFILE_UUID
-```
-
-Similar to the above but builds a `UTM.pkg` for submission to the Mac App Store. You need a certificate for "Apple Distribution" and a certificate for "Mac App Distribution" as well as a provisioning profile with the right entitlements.
-
-### Xcode Development
-
-By default, Xcode will build UTM unsigned (lacking USB and bridged networking features).
-
-If you have a registered developer account with access to Hypervisor entitlements, you should create a `CodeSigning.xcconfig` file with the proper values (see `CodeSigning.xcconfig.sample`). Make sure to set `DEVELOPER_ACCOUNT_VM_ACCESS = YES`.
-
-Note that due to a macOS bug, you may get a crash when launching a VM with the debugger attached. The workaround is to start UTM with the debugger detached and attach the debugger with Debug -> Attach to Process after launching a VM. Once you do that, you can start additional VMs without any issues with the debugger.
-
-[1]: https://github.com/utmapp/UTM/actions?query=event%3Arelease+workflow%3ABuild
-[2]: https://brew.sh

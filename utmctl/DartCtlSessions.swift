@@ -85,6 +85,7 @@ extension UTMCtl {
         case notASession(String)
         case stopTimedOut(String)
         case waitTimedOut(String)
+        case noGuestAgent(String)
         case noTarget
 
         var errorDescription: String? {
@@ -93,6 +94,7 @@ extension UTMCtl {
             case .notASession(let name): return "'\(name)' is not a DartBox session. Use `dartctl delete` to delete other virtual machines."
             case .stopTimedOut(let name): return "'\(name)' did not stop in time."
             case .waitTimedOut(let name): return "The guest agent of '\(name)' did not respond in time. Make sure qemu-guest-agent is installed in the template."
+            case .noGuestAgent(let name): return "'\(name)' uses the Apple backend, which has no guest agent. Connect to the guest with SSH, or use screenshot and input."
             case .noTarget: return "Specify one or more sessions, --all, or --expired."
             }
         }
@@ -296,6 +298,9 @@ extension UTMCtl {
 
         func run(with application: UTMScriptingApplication) throws {
             let vm = try virtualMachine(forIdentifier: identifer, in: application)
+            guard vm.backend! == .qemu else {
+                throw SessionError.noGuestAgent(vm.name!)
+            }
             let deadline = Date().addingTimeInterval(TimeInterval(timeout))
             repeat {
                 let addresses = withErrorsSilenced(application) {

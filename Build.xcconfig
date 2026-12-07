@@ -17,10 +17,11 @@
 // Configuration settings file format documentation can be found at:
 // https://help.apple.com/xcode/#/dev745c5c974
 
-MARKETING_VERSION = 5.0.9
+// DartBox version; based on UTM 5.0.9, see Documentation/DartBox.md
+MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 132
 
-// Codesigning settings defined optionally, see Documentation/iOSDevelopment.md
+// Codesigning settings defined optionally, see Documentation/MacDevelopment.md
 #include? "CodeSigning.xcconfig"
 
 // Entitlements based off of CodeSigning settings

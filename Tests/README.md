@@ -91,8 +91,7 @@ action before pressing Cmd-U against a Debug app that is not a test build):
 
 CI does not run them: the macOS flows need a desktop session the runners do not
 reliably have, and the flows are slow and timing-sensitive on a shared runner. Run
-both suites yourself before opening a pull request that touches UI code
-(`/utm-submit` requires it).
+both suites yourself before merging a change that touches UI code.
 
 Each test starts the app with `-UTMTestReset`, which empties the test build's
 defaults and documents, and `-UTMTestMode`, which keeps the release notes, the

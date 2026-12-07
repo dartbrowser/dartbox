@@ -67,6 +67,10 @@ struct DartSandboxPolicy: Hashable, Codable, Sendable {
     /// How the guest may reach the network.
     enum NetworkPolicy: String, CaseIterable, Codable, Sendable {
         /// Keep the VM's network devices, but never bridge the guest onto a network of the host.
+        ///
+        /// Nothing can connect to the guest except through port forwards, but the guest can connect to the
+        /// internet and to whatever the host can reach. A QEMU guest also reaches services that listen only on
+        /// the host's loopback interface, at 10.0.2.2.
         case nat = "NAT"
         /// Remove every network device: the guest is offline.
         case offline = "Offline"

@@ -54,12 +54,12 @@ struct DartSandboxSettingsView: View {
             }.disabled(!isEnabled)
             Section(header: Text("Network")) {
                 Picker("Guest network", selection: $networkPolicy) {
-                    Text("Internet only (never bridged)").tag(DartSandboxPolicy.NetworkPolicy.nat)
+                    Text("Shared NAT (never bridged)").tag(DartSandboxPolicy.NetworkPolicy.nat)
                     Text("Offline").tag(DartSandboxPolicy.NetworkPolicy.offline)
                     Text("As configured").tag(DartSandboxPolicy.NetworkPolicy.unrestricted)
                 }
                 .disabled(DartSandboxPolicy.isLocked(Key.networkPolicy))
-                .help("Internet only keeps the network devices of a virtual machine but never puts the guest on your local network. Offline removes every network device.")
+                .help("Shared NAT keeps the network devices of a virtual machine but never puts the guest on your local network: nothing can connect to the guest, yet it can connect to the internet and to whatever your Mac can reach. Offline removes every network device.")
             }.disabled(!isEnabled)
         }
     }

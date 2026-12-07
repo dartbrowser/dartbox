@@ -1,0 +1,21 @@
+DartBox
+Copyright 2026 Dart Browser
+
+DartBox is a modified version of UTM (https://github.com/utmapp/UTM),
+copyright (c) osy and the UTM contributors, licensed under the Apache License,
+Version 2.0. Source files that Dart Browser modified carry the line
+"Modified by Dart Browser for DartBox" under their copyright notice; the git
+history of this repository records every change. Documentation/DartBox.md
+summarizes them.
+
+The security model of DartBox is inspired by Dangerzone
+(https://dangerzone.rocks) by the Freedom of the Press Foundation. DartBox
+contains no Dangerzone code.
+
+QEMU, SPICE and the other dependencies that scripts/build_dependencies.sh
+downloads and builds are distributed under their own licenses, which come with
+their sources. QEMU is licensed under the GNU General Public License, version 2.
+
+DartBox is not affiliated with or endorsed by the UTM project or the Freedom of
+the Press Foundation. UTM and Dangerzone are trademarks of their respective
+owners.

@@ -1,81 +1,100 @@
-#  UTM
-[![Build](https://github.com/utmapp/UTM/actions/workflows/build.yml/badge.svg?branch=main&event=push)][1]
-[![Mac App Store](https://img.shields.io/badge/Mac_App_Store-UTM-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/us/app/utm-virtual-machines/id1538878817)
-[![App Store](https://img.shields.io/badge/App_Store-UTM_SE-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856)
-[![Download](https://img.shields.io/badge/Download-UTM.dmg-24292F?logo=github&logoColor=white)](https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg)
+# DartBox
 
-> It is possible to invent a single machine which can be used to compute any computable sequence.
+**Disposable computers for AI agents, on the Mac you already have.**
 
--- <cite>Alan Turing, 1936</cite>
+DartBox gives an AI agent a whole computer to work in, with full control of it, without
+giving it yours. Each agent runs in its own virtual machine that starts clean, cannot see
+your files, your clipboard or your devices, and is thrown away when the work is done.
+There is no need for a separate Mac just for agents.
 
-UTM is a full featured system emulator and virtual machine host for iOS, macOS, and visionOS. It is based off of QEMU. In short, it allows you to run Windows, Linux, and more on your Mac, iPhone, and iPad. More information at https://getutm.app/ and https://mac.getutm.app/
+DartBox is made by [Dart Browser](https://dartbrowser.com). It is built on
+[UTM](https://github.com/utmapp/UTM) (QEMU and Apple Virtualization) and follows the
+security model of [Dangerzone](https://dangerzone.rocks): treat what runs inside as
+hostile, isolate it, and keep nothing it touched.
 
-<p align="center">
-  <img width="450px" alt="UTM running on an iPhone" src="screen.png">
-  <br>
-  <img width="450px" alt="UTM running on a MacBook" src="screenmac.png">
-</p>
+DartBox is published as source code: you build it on your own Mac with one command. No
+Apple Developer account is needed.
 
-## Features
+## What it does
 
-* Full system emulation (MMU, devices, etc) using QEMU
-* 30+ processors supported including x86_64, ARM64, and RISC-V
-* VGA graphics mode using SPICE and QXL
-* Text terminal mode
-* USB devices
-* JIT based acceleration using QEMU TCG
-* Frontend designed from scratch for macOS 12+ and iOS 15+ using the latest and greatest APIs
-* Create, manage, run VMs directly from your device
+- **Disposable by default.** Every run starts from the virtual machine as you set it up
+  (the *template*) and discards everything the guest changed when it stops. QEMU guests
+  use snapshot mode; Apple Virtualization guests use ephemeral overlays on macOS 27 and
+  instant APFS clones of their disks on macOS 12 to 26. You update a template on purpose,
+  with **Run and Save Changes**.
+- **Isolated by default (Sandbox Mode).** No shared clipboard, no shared folders, no USB
+  devices, no microphone. The guest is never bridged onto your network, custom QEMU
+  arguments are refused, and the guest can be made fully offline. Each rule can be turned
+  off in Settings, or locked by your administrator with a configuration profile.
+- **Sessions for agents.** `dartctl session create` makes a disposable copy of a template
+  (an instant APFS clone with its own MAC address), starts it, and gives it a time to
+  live. Run commands as root in the guest, move files in and out, and destroy the session
+  when the agent is done. Run as many side by side as your Mac can hold (Apple allows two
+  macOS guests at a time).
+- **Computer use.** `dartctl screenshot`, `dartctl input type` and `dartctl input click`
+  let an agent that works from screenshots drive any guest, including macOS and Windows.
+- **Kill switch.** *Stop All Virtual Machines* in the menu bar, or `dartctl panic`, stops
+  every guest at once and destroys every session.
+- **Any guest UTM runs.** Linux, Windows and macOS (on Apple silicon), virtualized at near
+  native speed or emulated for other architectures.
 
-## Additional macOS Features
+## Quick start
 
-* Hardware accelerated virtualization using Hypervisor.framework and QEMU
-* Boot macOS guests with Virtualization.framework
+1. **Build and install DartBox** (details in [Building from source](Documentation/BuildFromSource.md)):
 
-## UTM SE
+   ```sh
+   git clone https://github.com/dartbrowser/dartbox.git
+   cd dartbox
+   ./scripts/build_from_source.sh --install
+   ```
 
-UTM/QEMU requires dynamic code generation (JIT) for maximum performance. JIT on iOS devices require either a jailbroken device, or one of the various workarounds found for specific versions of iOS (see "Install" for more details).
+2. **Make a template**: a virtual machine with your agent's tools installed, set up once
+   with *Run and Save Changes*. See [Agent templates](Documentation/Templates.md).
 
-UTM SE ("slow edition") uses a [threaded interpreter][3] which performs better than a traditional interpreter but still slower than JIT. This technique is similar to what [iSH][4] does for dynamic execution. As a result, UTM SE does not require jailbreaking or any JIT workarounds and can be sideloaded as a regular app.
+3. **Give an agent a session**:
 
-To optimize for size and build times, only the following architectures are included in UTM SE: ARM, PPC, RISC-V, and x86 (all with both 32-bit and 64-bit variants).
+   ```sh
+   SESSION=$(dartctl session create "Ubuntu Agent" --ttl 120)
+   dartctl session wait "$SESSION"
+   dartctl file push "$SESSION" /home/agent/task.md < task.md
+   dartctl exec "$SESSION" --cmd /usr/bin/sudo -u agent -i my-agent --task task.md
+   dartctl file pull "$SESSION" /home/agent/report.md > report.md
+   dartctl session destroy "$SESSION"
+   ```
 
-## Install
+   See [Running AI agents](Documentation/Agents.md) for the whole workflow, offline
+   sessions, computer use and cleanup.
 
-UTM (SE) for iOS: https://docs.getutm.app/installation/ios/
+## Dangerzone and DartBox
 
-UTM is also available for macOS: https://docs.getutm.app/installation/macos/
+| Dangerzone | DartBox |
+| --- | --- |
+| Opens a dangerous document in a sandbox | Runs an untrusted agent in a sandbox |
+| gVisor inside a container, no network | A hardware virtual machine, offline or behind NAT and never bridged |
+| A fresh container for every document, removed afterwards | A disposable run or session for every task, discarded afterwards |
+| Only pixels come out of the sandbox | Only what you pull out with `dartctl` comes out: no clipboard, folders or devices are shared |
+| Container image built from public sources and signed | Dependencies built from public sources in CI, with checksums and build attestations, or built on your Mac |
 
-## Development
+DartBox uses no Dangerzone code. Read the [security model](Documentation/SecurityModel.md)
+for what DartBox protects against and what it does not.
 
-### [macOS Development](Documentation/MacDevelopment.md)
+## Documentation
 
-### [iOS Development](Documentation/iOSDevelopment.md)
-
-## Related
-
-* [iSH][4]: emulates a usermode Linux terminal interface for running x86 Linux applications on iOS
-* [a-shell][5]: packages common Unix commands and utilities built natively for iOS and accessible through a terminal interface
+- [Building from source](Documentation/BuildFromSource.md)
+- [Agent templates](Documentation/Templates.md)
+- [Running AI agents](Documentation/Agents.md)
+- [Security model](Documentation/SecurityModel.md)
+- [How DartBox differs from UTM](Documentation/DartBox.md)
+- UTM's [guides to installing guests](https://docs.getutm.app/) apply to DartBox too.
 
 ## License
 
-UTM is distributed under the permissive Apache 2.0 license. However, it uses several (L)GPL components. Most are dynamically linked but the gstreamer plugins are statically linked and parts of the code are taken from qemu. Please be aware of this if you intend on redistributing this application.
+DartBox is distributed under the [Apache License 2.0](LICENSE), like UTM. It is based on
+UTM, copyright © osy and the UTM contributors; see [NOTICE](NOTICE). The dependencies
+built by `scripts/build_dependencies.sh`, such as QEMU (GPL-2.0), keep their own licenses.
 
-Some icons made by [Freepik](https://www.freepik.com) from [www.flaticon.com](https://www.flaticon.com/).
+DartBox is not affiliated with or endorsed by the UTM project or by the Freedom of the
+Press Foundation, which makes Dangerzone. UTM and Dangerzone are trademarks of their
+respective owners.
 
-Additionally, UTM frontend depends on the following MIT/BSD License components:
-
-* [IQKeyboardManager](https://github.com/hackiftekhar/IQKeyboardManager)
-* [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)
-* [ZIP Foundation](https://github.com/weichsel/ZIPFoundation)
-* [InAppSettingsKit](https://github.com/futuretap/InAppSettingsKit)
-
-Continuous integration hosting is provided by [MacStadium](https://macstadium.com/company/opensource)
-
-[<img src="https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png" alt="MacStadium logo" width="250">](https://www.macstadium.com)
-
-  [1]: https://github.com/utmapp/UTM/actions?query=event%3Arelease+workflow%3ABuild
-  [2]: screen.png
-  [3]: https://github.com/ktemkin/qemu/blob/with_tcti/tcg/aarch64-tcti/README.md
-  [4]: https://github.com/ish-app/ish
-  [5]: https://github.com/holzschu/a-shell
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
