@@ -18,9 +18,6 @@
 // changes from upstream UTM stays simple. See Documentation/DartBox.md.
 
 import Foundation
-#if os(macOS)
-import Darwin
-#endif
 
 /// Product-wide constants for DartBox, the Dart Browser edition of UTM.
 enum DartBox {
@@ -209,7 +206,7 @@ enum DartSandboxError: Error {
     case disposableModeUnavailable
     case customQemuArgumentsBlocked
     case bridgedNetworkingBlocked
-    case disposableCopyFailed(String, Int32)
+    case disposableCopyUnavailable(String)
 }
 
 extension DartSandboxError: LocalizedError {
@@ -221,8 +218,8 @@ extension DartSandboxError: LocalizedError {
             return NSLocalizedString("Sandbox Mode does not start virtual machines with custom QEMU arguments, which could share host resources with the guest. Remove them in the QEMU settings of the virtual machine, or allow them in Settings.", comment: "DartSandboxPolicy")
         case .bridgedNetworkingBlocked:
             return NSLocalizedString("Sandbox Mode does not allow bridged networking, which puts the guest on your local network. Change the network mode to Shared Network or Emulated VLAN, or set the guest network to Unrestricted in Settings.", comment: "DartSandboxPolicy")
-        case .disposableCopyFailed(let name, let code):
-            return String.localizedStringWithFormat(NSLocalizedString("Cannot make a disposable copy of %@ (error %d). Disposable mode needs the virtual machine to be stored on an APFS volume.", comment: "DartSandboxPolicy"), name, code)
+        case .disposableCopyUnavailable(let name):
+            return String.localizedStringWithFormat(NSLocalizedString("Cannot make a disposable copy of %@. Disposable mode needs the virtual machine to be stored on the same APFS volume as your home folder.", comment: "DartSandboxPolicy"), name)
         }
     }
 }
@@ -287,28 +284,26 @@ extension UTMVirtualMachineStartOptions {
 /// Disposable runs of Apple virtual machines on macOS versions without ephemeral disk overlays.
 ///
 /// Each writable disk is replaced for the run by an APFS clone, which is made instantly, takes no space
-/// until the guest writes to it, and is deleted when the VM stops. The original image is never opened.
+/// until the guest writes to it, and is deleted when the VM stops. The original image is never written to.
 enum DartDisposableStorage {
     /// Make a copy-on-write clone of a file.
+    ///
+    /// On a volume that supports cloning, `FileManager` clones a file instead of copying its data. The clone
+    /// is refused anywhere else, rather than silently copying what may be a disk image of many gigabytes.
     /// - Parameters:
     ///   - sourceURL: File to clone
-    ///   - destinationURL: Path of the clone, which must not exist and must be on the same APFS volume
+    ///   - destinationURL: Path of the clone, which must not exist
     static func cloneFile(at sourceURL: URL, to destinationURL: URL) throws {
-        let code = sourceURL.withUnsafeFileSystemRepresentation { source -> Int32 in
-            destinationURL.withUnsafeFileSystemRepresentation { destination -> Int32 in
-                guard let source = source, let destination = destination else {
-                    return EINVAL
-                }
-                if clonefile(source, destination, 0) == 0 {
-                    return 0
-                } else {
-                    return errno
-                }
-            }
+        let keys: Set<URLResourceKey> = [.volumeIdentifierKey, .volumeSupportsFileCloningKey]
+        let source = try sourceURL.resourceValues(forKeys: keys)
+        let destination = try destinationURL.deletingLastPathComponent().resourceValues(forKeys: keys)
+        guard source.volumeSupportsFileCloning == true,
+              let sourceVolume = source.volumeIdentifier as? NSObject,
+              let destinationVolume = destination.volumeIdentifier as? NSObject,
+              sourceVolume.isEqual(destinationVolume) else {
+            throw DartSandboxError.disposableCopyUnavailable(sourceURL.lastPathComponent)
         }
-        if code != 0 {
-            throw DartSandboxError.disposableCopyFailed(sourceURL.lastPathComponent, code)
-        }
+        try FileManager.default.copyItem(at: sourceURL, to: destinationURL)
     }
 }
 
