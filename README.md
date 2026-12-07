@@ -7,7 +7,7 @@ giving it yours. Each agent runs in its own virtual machine that starts clean, c
 your files, your clipboard or your devices, and is thrown away when the work is done.
 There is no need for a separate Mac just for agents.
 
-DartBox is made by [Dart Browser](https://dartbrowser.com). It is built on
+DartBox is made by [Dart Browser](https://dartbrowser.com/dartbox.html). It is built on
 [UTM](https://github.com/utmapp/UTM) (QEMU and Apple Virtualization) and follows the
 security model of [Dangerzone](https://dangerzone.rocks): treat what runs inside as
 hostile, isolate it, and keep nothing it touched.
@@ -40,7 +40,8 @@ Apple Developer account is needed.
 
 ## Quick start
 
-1. **Build and install DartBox** (details in [Building from source](Documentation/BuildFromSource.md)):
+1. **Build and install DartBox** (details in [Building from source](Documentation/BuildFromSource.md),
+   also on [dartbrowser.com](https://dartbrowser.com/dartbox-build.html)):
 
    ```sh
    git clone https://github.com/dartbrowser/dartbox.git

@@ -58,6 +58,7 @@ Open `DartBox.app`. Then put the command line tool on your `PATH`, so you and yo
 can run `dartctl`:
 
 ```sh
+sudo mkdir -p /usr/local/bin
 sudo ln -sf /Applications/DartBox.app/Contents/MacOS/dartctl /usr/local/bin/dartctl
 dartctl --help
 ```
