@@ -1,0 +1,29 @@
+name: Select Xcode
+description: Select the given Xcode, or else the newest Xcode on the runner (DartBox needs Xcode 27 or newer).
+inputs:
+  xcode-path:
+    description: Path of the Xcode to use, for example /Applications/Xcode_27.1.app. Empty selects the newest.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Select Xcode
+      shell: bash
+      env:
+        XCODE_PATH: ${{ inputs.xcode-path }}
+      run: |
+        XCODE="$XCODE_PATH"
+        if [ -z "$XCODE" ]; then
+          BEST_MAJOR=0
+          for app in /Applications/Xcode*.app; do
+            version=$(defaults read "$app/Contents/Info" CFBundleShortVersionString 2>/dev/null) || continue
+            major=${version%%.*}
+            if [ "$major" -gt "$BEST_MAJOR" ]; then
+              XCODE="$app"
+              BEST_MAJOR=$major
+            fi
+          done
+        fi
+        [[ "$(xcode-select -p)" == "$XCODE"* ]] || sudo xcode-select -s "$XCODE"
+        xcodebuild -version

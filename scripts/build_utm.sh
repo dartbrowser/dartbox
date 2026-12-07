@@ -110,7 +110,7 @@ if [ "$SDK" == "iphoneos" ]; then
 fi
 find "$BUILT_PATH" -type d -path '*/Frameworks/*.framework' -exec codesign --force --sign - --timestamp=none \{\} \;
 if [ "$SDK" == "macosx" ]; then
-    # always build with vm entitlements, package_mac.sh can strip it later
+    # always build with vm entitlements, sign_mac.sh signs it again for the Mac that runs it
     # this way we can import into Xcode and re-sign from there
     UTM_ENTITLEMENTS="/tmp/utm.$$.entitlements"
     LAUNCHER_ENTITLEMENTS="/tmp/launcher.$$.entitlements"

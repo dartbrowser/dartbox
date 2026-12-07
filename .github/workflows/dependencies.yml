@@ -1,0 +1,96 @@
+# Builds QEMU and the libraries DartBox links from source and publishes them as the release
+# deps-<key>, which scripts/build_from_source.sh downloads so users do not wait an hour for them.
+# Each archive has a SHA-256 checksum and, in a public repository, a build provenance attestation:
+#   gh attestation verify sysroot-macOS-arm64.tgz --repo dartbrowser/dartbox
+name: Dependencies
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'scripts/build_dependencies.sh'
+      - 'scripts/fixup.sh'
+      - 'scripts/dependencies_key.sh'
+      - 'patches/**'
+      - '.github/workflows/dependencies.yml'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  sysroot:
+    name: Publish dependencies (${{ matrix.arch }})
+    runs-on: ${{ vars.RUNNER_IMAGE || 'macos-26' }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SYSROOT: sysroot-macOS-${{ matrix.arch }}
+      ARCHIVE: sysroot-macOS-${{ matrix.arch }}.tgz
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Select Xcode
+        uses: ./.github/actions/select-xcode
+        with:
+          xcode-path: ${{ vars.HOST_XCODE_PATH }}
+      - name: Dependencies key
+        id: key
+        run: echo "key=$(./scripts/dependencies_key.sh)" >> "$GITHUB_OUTPUT"
+      - name: Check for a published build
+        id: published
+        run: |
+          if gh release view "deps-${{ steps.key.outputs.key }}" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$ARCHIVE"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore dependencies
+        if: steps.published.outputs.exists != 'true'
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ./${{ env.SYSROOT }}
+          key: sysroot-macOS-${{ matrix.arch }}-${{ steps.key.outputs.key }}
+      - name: Install build tools
+        if: steps.published.outputs.exists != 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          brew uninstall cmake || true
+          brew install bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator libxcb libxrandr
+          pip3 install --break-system-packages --user six pyparsing pyyaml setuptools distlib mako
+          rm -f /usr/local/lib/pkgconfig/*.pc
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+      - name: Build dependencies
+        if: steps.published.outputs.exists != 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: ./scripts/build_dependencies.sh -p macos -a ${{ matrix.arch }}
+      - name: Save dependencies
+        if: steps.published.outputs.exists != 'true' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ./${{ env.SYSROOT }}
+          key: sysroot-macOS-${{ matrix.arch }}-${{ steps.key.outputs.key }}
+      - name: Package
+        if: steps.published.outputs.exists != 'true'
+        run: |
+          tar -czf "$ARCHIVE" "$SYSROOT"
+          shasum -a 256 "$ARCHIVE" > "$ARCHIVE.sha256"
+      - name: Attest build provenance
+        if: steps.published.outputs.exists != 'true' && !github.event.repository.private
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: ${{ env.ARCHIVE }}
+      - name: Publish
+        if: steps.published.outputs.exists != 'true'
+        run: |
+          KEY="${{ steps.key.outputs.key }}"
+          TAG="deps-$KEY"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            # both architectures may get here at once, so losing the race to create the release is fine
+            gh release create "$TAG" --prerelease --title "Dependencies $KEY" \
+              --notes "QEMU and the libraries DartBox links, built by GitHub Actions from the sources with dependencies key $KEY. scripts/build_from_source.sh downloads them. Verify an archive with: gh attestation verify sysroot-macOS-arm64.tgz --repo $GITHUB_REPOSITORY" || true
+          fi
+          gh release upload "$TAG" "$ARCHIVE" "$ARCHIVE.sha256" --clobber

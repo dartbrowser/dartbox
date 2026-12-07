@@ -1,14 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Questions and help
-    url: https://github.com/utmapp/UTM/discussions
-    about: Ask how to do something, or get help installing UTM or setting up a guest
-  - name: Game compatibility
-    url: https://db.getutm.app/
-    about: Report how a specific game runs in the UTM Games Database
-  - name: Community support
-    url: https://discord.gg/UV2RUgD
-    about: Chat with other UTM users on Discord
-  - name: Documentation
-    url: https://docs.getutm.app
-    about: Installation, settings reference and guest support guides
+  - name: Report a security vulnerability
+    url: https://github.com/dartbrowser/dartbox/security/advisories/new
+    about: Please report anything that lets a guest affect the host privately, not as an issue
+  - name: Contact Dart Browser
+    url: https://dartbrowser.com/contact.html
+    about: Questions about DartBox and Dart Browser
+  - name: Guest operating system guides
+    url: https://docs.getutm.app/
+    about: DartBox runs the same virtual machines as UTM, so UTM's guides to installing guests apply
