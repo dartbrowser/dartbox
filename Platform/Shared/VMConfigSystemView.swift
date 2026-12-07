@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -171,7 +172,7 @@ private struct HardwareOptions: View {
                     }
                 }
             if !isArchitectureSupported {
-                Text("The selected architecture is unsupported in this version of UTM.")
+                Text("The selected architecture is unsupported in this version of DartBox.")
                     .foregroundColor(.red)
             }
             VMConfigConstantPicker("System", selection: $target, type: config.architecture.targetType)

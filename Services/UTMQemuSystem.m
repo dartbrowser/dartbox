@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -205,7 +206,7 @@ static int startQemu(UTMProcess *process, int argc, const char *argv[], const ch
      * drivers they wrap (measured: a 3D benchmark loses ~20% of its frame
      * rate with them on). Verbose logging must stay usable for performance
      * bug reports, so validation is a separate opt-in:
-     *   defaults write com.utmapp.UTM GraphicsValidation -bool YES
+     *   defaults write com.dartbrowser.dartbox.DartBox GraphicsValidation -bool YES
      */
     BOOL hasGraphicsValidation = hasDebugLog &&
         [NSUserDefaults.standardUserDefaults boolForKey:@"GraphicsValidation"];

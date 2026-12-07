@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -128,6 +129,13 @@ extension UTMData {
         }
     }
     
+    /// DartBox: stop every virtual machine at once, without waiting for the guests to shut down
+    func stopAllVirtualMachines() {
+        for vm in virtualMachines where vm.state != .stopped {
+            stop(vm: vm)
+        }
+    }
+
     func close(vm: VMData) {
         if let window = vmWindows.removeValue(forKey: vm) as? VMDisplayWindowController {
             DispatchQueue.main.async {

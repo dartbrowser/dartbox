@@ -1,5 +1,6 @@
 //
 // Copyright © 2021 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -61,8 +62,8 @@ struct VMConfigAppleNetworkingView: View {
     
     private var modeDescription: LocalizedStringKey? {
         switch config.mode {
-        case .natNetwork: return "Virtual machines using this mode in the same UTM app can connect to each other and access the internet through your Mac."
-        case .host: return "Virtual machines using this mode in the same UTM app can connect to each other and your Mac. This network does not provide internet access."
+        case .natNetwork: return "Virtual machines using this mode in DartBox can connect to each other and access the internet through your Mac."
+        case .host: return "Virtual machines using this mode in DartBox can connect to each other and your Mac. This network does not provide internet access."
         default: return nil
         }
     }

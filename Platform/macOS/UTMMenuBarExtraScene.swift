@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -26,12 +27,12 @@ struct UTMMenuBarExtraScene: Scene {
     
     var body: some Scene {
         MenuBarExtra(isInserted: $isMenuIconShown) {
-            Button("Show UTM") {
+            Button("Show DartBox") {
                 openWindow(id: "home")
             }.keyboardShortcut("0")
             .help("Show the main window.")
             Toggle("Hide dock icon on next launch", isOn: $isDockIconHidden)
-            .help("Requires restarting UTM to take affect.")
+            .help("Requires restarting DartBox to take effect.")
             Divider()
             if data.virtualMachines.isEmpty {
                 Text("No virtual machines found.")
@@ -41,10 +42,14 @@ struct UTMMenuBarExtraScene: Scene {
                 }
             }
             Divider()
+            Button("Stop All Virtual Machines") {
+                data.stopAllVirtualMachines()
+            }.disabled(data.virtualMachines.allSatisfy { $0.state == .stopped })
+            .help("Stop every running virtual machine at once. Disposable runs lose all their changes.")
             Button("Quit") {
                 NSApp.terminate(self)
             }.keyboardShortcut("Q")
-            .help("Terminate UTM and stop all running VMs.")
+            .help("Terminate DartBox and stop all running VMs.")
         } label: {
             Image("MenuBarExtra")
         }

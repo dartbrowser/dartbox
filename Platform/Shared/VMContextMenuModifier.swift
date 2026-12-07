@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,6 +23,8 @@ struct VMContextMenuModifier: ViewModifier {
     @State private var showSharePopup = false
     @State private var confirmAction: ConfirmAction?
     @State private var shareItem: VMShareItemModifier.ShareItem?
+    @AppStorage(DartSandboxPolicy.Key.isEnabled) private var isSandboxMode: Bool = true
+    @AppStorage(DartSandboxPolicy.Key.isAlwaysDisposable) private var isAlwaysDisposable: Bool = true
     #if !os(macOS)
     @Environment(\.editMode) private var editMode
     #endif
@@ -103,7 +106,14 @@ struct VMContextMenuModifier: ViewModifier {
                 }
                 #endif
                 
-                if let wrapped = vm.wrapped, type(of: wrapped).capabilities.supportsDisposibleMode {
+                if isSandboxMode && isAlwaysDisposable {
+                    // DartBox: Run is disposable in Sandbox Mode, so keeping the changes is the explicit choice
+                    Button {
+                        data.run(vm: vm, options: .bootPersistent)
+                    } label: {
+                        Label("Run and Save Changes", systemImage: "square.and.arrow.down")
+                    }.help("Run the VM and keep the changes made by the guest, for example to install software in a template.")
+                } else if let wrapped = vm.wrapped, type(of: wrapped).capabilities.supportsDisposibleMode {
                     Button {
                         data.run(vm: vm, options: .bootDisposibleMode)
                     } label: {

@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -269,7 +270,7 @@ struct UTMPreferenceButtonToolbarContent: ToolbarContent {
             } label: {
                 Label("Preferences", systemImage: "gear")
                     .labelStyle(.iconOnly)
-            }.help("Show UTM preferences")
+            }.help("Show DartBox settings")
         }
     }
 }

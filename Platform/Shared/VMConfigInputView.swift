@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -32,7 +33,7 @@ struct VMConfigInputView: View {
                 if config.usbBusSupport != .disabled {
                     Section(header: Text("USB Sharing")) {
                         if !jb_has_usb_entitlement() {
-                            Text("USB sharing not supported in this build of UTM.")
+                            Text("USB sharing is not available in DartBox.")
                         }
                         Toggle(isOn: $config.hasUsbSharing) {
                             Text("Share USB devices from host")

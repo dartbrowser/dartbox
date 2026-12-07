@@ -64,8 +64,8 @@
 /* Class = "NSToolbarItem"; paletteLabel = "Power"; ObjectID = "Pwr-Ct-ite"; */
 "Pwr-Ct-ite.paletteLabel" = "電源";
 
-/* Class = "NSWindow"; title = "UTM"; ObjectID = "QvC-M9-y7g"; */
-"QvC-M9-y7g.title" = "UTM";
+/* Class = "NSWindow"; title = "DartBox"; ObjectID = "QvC-M9-y7g"; */
+"QvC-M9-y7g.title" = "DartBox";
 
 /* Class = "NSToolbarItem"; label = "USB Devices"; ObjectID = "tlw-Fb-ne3"; */
 "tlw-Fb-ne3.label" = "USB 裝置";

@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -143,7 +144,8 @@ extension View {
 }
 
 extension UTType {
-    static let UTM = UTType(exportedAs: "com.utmapp.utm")
+    // DartBox reads and writes the UTM bundle format, which UTM owns, so the type is imported
+    static let UTM = UTType(importedAs: "com.utmapp.utm")
     
     // SwiftUI BUG: exportedAs: "com.utmapp.utm" doesn't work on macOS and older iOS
     static let UTMextension = UTType(exportedAs: "utm")

@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +28,7 @@ let productName = "UTM SE"
 #elseif WITH_REMOTE && !os(visionOS)
 let productName = "UTM Remote"
 #else
-let productName = "UTM"
+let productName = DartBox.productName
 #endif
 
 struct ContentView: View {
@@ -36,7 +37,6 @@ struct ContentView: View {
     @StateObject private var releaseHelper = UTMReleaseHelper()
     @State private var openSheetPresented = false
     @Environment(\.openURL) var openURL
-    @AppStorage("ServerAutostart") private var isServerAutostart: Bool = false
 
     var body: some View {
         VMNavigationListView()
@@ -92,11 +92,6 @@ struct ContentView: View {
                         UTMTipDonate.timesLaunched += 1
                     }
                 }
-                #if os(macOS)
-                if isServerAutostart {
-                    await data.remoteServer.start()
-                }
-                #endif
             }
             #if os(macOS)
             NSWindow.allowsAutomaticWindowTabbing = false
@@ -130,22 +125,11 @@ struct ContentView: View {
             #endif
             #endif
         }
-        #if WITH_SERVER
-        .onChange(of: isServerAutostart) { newValue in
-            if newValue {
-                Task {
-                    if isServerAutostart && !data.remoteServer.state.isServerActive {
-                        await data.remoteServer.start()
-                    }
-                }
-            }
-        }
-        #endif
     }
     
     private func handleURL(url: URL) {
         if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-           components.scheme?.lowercased() == "utm",
+           components.scheme?.lowercased() == DartBox.urlScheme,
            components.host == "downloadVM",
            let urlParameter = components.queryItems?.first(where: { $0.name == "url" })?.value,
            let url = URL(string: urlParameter) {

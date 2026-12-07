@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <g id="Edges" transform="translate(-124.272 -124.272) scale(1.242718)">
+        <g fill="none" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M512 380 L707 492 L707 716 L512 828 L317 716 L317 492 Z"/>
+            <path d="M317 492 L512 604 L707 492"/>
+            <path d="M512 604 L512 828"/>
+        </g>
+    </g>
+</svg>

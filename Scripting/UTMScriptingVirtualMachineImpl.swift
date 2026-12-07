@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -144,7 +145,8 @@ class UTMScriptingVirtualMachineImpl: NSObject, UTMScriptable {
     }
     
     @objc func start(_ command: NSScriptCommand) {
-        let shouldSaveState = command.evaluatedArguments?["saveFlag"] as? Bool ?? true
+        let saveFlag = command.evaluatedArguments?["saveFlag"] as? Bool
+        let shouldSaveState = saveFlag ?? true
         let bootRecoveryMode = command.evaluatedArguments?["bootRecoveryFlag"] as? Bool ?? false
         let hasProvisioning = command.evaluatedArguments?["provisioningOptions"] != nil
         let provisioning = command.evaluatedArguments?["provisioningOptions"] as? [AnyHashable : Any]
@@ -166,6 +168,9 @@ class UTMScriptingVirtualMachineImpl: NSObject, UTMScriptable {
                     throw ScriptingError.operationNotSupported
                 }
                 options.insert(.bootDisposibleMode)
+            } else if saveFlag == true {
+                // DartBox: asking for "saving true" keeps the changes even when Sandbox Mode makes runs disposable
+                options.insert(.bootPersistent)
             }
             if bootRecoveryMode {
                 guard type(of: vm).capabilities.supportsRecoveryMode else {

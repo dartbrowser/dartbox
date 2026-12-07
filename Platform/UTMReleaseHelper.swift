@@ -1,5 +1,6 @@
 //
 // Copyright © 2023 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -54,7 +55,7 @@ class UTMReleaseHelper: ObservableObject {
         configuration.httpAdditionalHeaders = ["Accept": "application/vnd.github+json",
                                                "X-GitHub-Api-Version": "2022-11-28"]
         let session = URLSession(configuration: configuration)
-        let url = "https://api.github.com/repos/utmapp/UTM/releases/tags/v\(currentVersion)"
+        let url = DartBox.releasesAPIURL + "v\(currentVersion)"
         do {
             try await Task.detached(priority: .utility) {
                 let (data, _) = try await session.data(from: URL(string: url)!)

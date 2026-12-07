@@ -219,7 +219,7 @@
 "Cannot find AltServer for JIT enable. You cannot run VMs until JIT is enabled." = "Не удается найти AltServer для включения JIT. Запуск виртуальных машин невозможен до тех пор, пока не будет включена функция JIT.";
 
 /* UTMData */
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "Невозможно импортировать данную ВМ. Либо конфигурация недействительна, либо создана в более новой версии UTM, либо на платформе, несовместимой с данной версией UTM.";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "Невозможно импортировать данную ВМ. Либо конфигурация недействительна, либо создана в более новой версии DartBox, либо на платформе, несовместимой с данной версией DartBox.";
 
 /* No comment provided by engineer. */
 "Caps Lock (⇪) is treated as a key" = "Caps Lock (⇪) обрабатывается как клавиша";
@@ -926,7 +926,7 @@
 "Keyboard" = "Клавиатура";
 
 /* No comment provided by engineer. */
-"Keep UTM running after last window is closed and all VMs are shut down" = "Продолжение работы UTM после закрытия последнего окна и выключения всех ВМ";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "Продолжение работы DartBox после закрытия последнего окна и выключения всех ВМ";
 
 /* No comment provided by engineer. */
 "Legacy" = "Устаревший";
@@ -1158,7 +1158,7 @@
 "Operating System" = "Операционная система";
 
 /* No comment provided by engineer. */
-"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. See UTM support pages for more details." = "Опционально выберите каталог, который будет доступен внутри ВМ. Обратите внимание, что поддержка общих каталогов зависит от гостевой операционной системы и может потребовать установки дополнительных гостевых драйверов. Дополнительные сведения см. на страницах поддержки UTM.";
+"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. Sandbox Mode blocks shared directories unless you allow them in Settings." = "Опционально выберите каталог, который будет доступен внутри ВМ. Обратите внимание, что поддержка общих каталогов зависит от гостевой операционной системы и может потребовать установки дополнительных гостевых драйверов. Дополнительные сведения см. на страницах поддержки DartBox.";
 
 /* No comment provided by engineer. */
 "Options here only apply on next boot and are not saved." = "Установленные здесь параметры применяются только при следующей загрузке и не сохраняются.";
@@ -1254,7 +1254,7 @@
 "Quit" = "Выйти";
 
 /* VMQemuDisplayMetalWindowController */
-"Quitting UTM will kill all running VMs." = "Выход из UTM приведет к уничтожению всех работающих ВМ.";
+"Quitting DartBox will kill all running VMs." = "Выход из DartBox приведет к уничтожению всех работающих ВМ.";
 
 /* No comment provided by engineer. */
 "RAM" = "ОЗУ";
@@ -1420,7 +1420,7 @@
 "Select where to save debug log:" = "Выберите, куда сохранять журнал отладки:";
 
 /* SavePanel */
-"Select where to save UTM Virtual Machine:" = "Выберите, куда сохранять виртуальную машину UTM:";
+"Select where to save the virtual machine:" = "Выберите, куда сохранять виртуальную машину DartBox:";
 
 /* No comment provided by engineer. */
 "Selected:" = "Выбранное:";
@@ -1616,7 +1616,7 @@
 "The host operating system needs to be updated to support one or more features requested by the guest." = "Операционная система хоста должна быть обновлена для поддержки одной или нескольких функций, запрашиваемых гостем.";
 
 /* No comment provided by engineer. */
-"The selected architecture is unsupported in this version of UTM." = "Выбранная архитектура не поддерживается в данной версии UTM.";
+"The selected architecture is unsupported in this version of DartBox." = "Выбранная архитектура не поддерживается в данной версии DartBox.";
 
 /* VMWizardState */
 "The selected boot image contains the word '%@' but the guest architecture is '%@'. Please ensure you have selected an image that is compatible with '%@'." = "Выбранный загрузочный образ содержит слово “%1$@“, но гостевая архитектура -  “%2$@“. Убедитесь, что выбран образ, совместимый с “%3$@“.";
@@ -1634,7 +1634,7 @@
 "Theme" = "Тема";
 
 /* Error shown when importing a ZIP file from web that doesn't contain a UTM Virtual Machine. */
-"There is no UTM file in the downloaded ZIP archive." = "В скачанном ZIP-архиве отсутствует файл UTM.";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "В скачанном ZIP-архиве отсутствует файл DartBox.";
 
 /* No comment provided by engineer. */
 "These are advanced settings affecting QEMU which should be kept default unless you are running into issues." = "Это расширенные параметры, влияющие на работу QEMU, которые следует оставить по умолчанию, если вы не сталкиваетесь с проблемами.";
@@ -1646,13 +1646,13 @@
 "This build does not emulation." = "В данной сборке эмуляция не производится.";
 
 /* UTMQemuVirtualMachine */
-"This build of UTM does not support emulating the architecture of this VM." = "Данная сборка UTM не поддерживает эмуляцию архитектуры этой ВМ.";
+"This build of DartBox does not support emulating the architecture of this VM." = "Данная сборка DartBox не поддерживает эмуляцию архитектуры этой ВМ.";
 
 /* VMConfigSystemView */
 "This change will reset all settings" = "Это изменение приведет к сбросу всех настроек";
 
 /* UTMConfiguration */
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "Данная конфигурация сохранена в более новой версии UTM и не совместима с этой версией.";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "Данная конфигурация сохранена в более новой версии DartBox и не совместима с этой версией.";
 
 /* UTMConfiguration */
 "This configuration is too old and is not supported." = "Данная конфигурация слишком устарела и не поддерживается.";
@@ -1778,7 +1778,7 @@
 "USB Sharing" = "Общий доступ USB";
 
 /* No comment provided by engineer. */
-"USB sharing not supported in this build of UTM." = "Общий доступ USB недоступен в этой сборке UTM.";
+"USB sharing is not available in DartBox." = "Общий доступ USB недоступен в этой сборке DartBox.";
 
 /* No comment provided by engineer. */
 "USB Support" = "Поддержка USB";
@@ -1836,7 +1836,7 @@
 "Waiting for VM to connect to display…" = "Ожидание подключения ВМ к дисплею…";
 
 /* No comment provided by engineer. */
-"Welcome to UTM" = "Добро пожаловать в UTM";
+"Welcome to DartBox" = "Добро пожаловать в DartBox";
 
 /* No comment provided by engineer. */
 "WebDAV requires installing SPICE daemon. VirtFS requires installing device drivers." = "WebDAV требует установки демона SPICE. VirtFS требует установки драйверов устройств.";

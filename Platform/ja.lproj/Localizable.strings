@@ -17,7 +17,7 @@
 
 // UTMConfiguration.swift
 "This configuration is too old and is not supported." = "この構成は古すぎるため、対応していません。";
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "この構成は新しいバージョンのUTMで保存されており、このバージョンとは互換性がありません。";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "この構成は新しいバージョンのDartBoxで保存されており、このバージョンとは互換性がありません。";
 "An invalid value of '%@' is used in the configuration file." = "構成ファイルで“%@”の無効な値が使用されています。";
 "The backend for this configuration is not supported." = "この構成のバックエンドには対応していません。";
 "The drive '%@' already exists and cannot be created." = "ドライブ“%@”がすでに存在するため、作成できません。";
@@ -123,7 +123,7 @@
 "Suspend is not supported when GPU acceleration is enabled." = "サスペンドはGPUアクセラレーションが有効な場合には対応していません。";
 "Suspend is not supported when an emulated NVMe device is active." = "サスペンドは仮想NVMeデバイスがアクティブな場合には対応していません。";
 "Failed to access data from shortcut." = "ショートカットからデータのアクセスに失敗しました。";
-"This build of UTM does not support emulating the architecture of this VM." = "このビルドのUTMは、この仮想マシンのアーキテクチャのエミュレーションには対応していません。";
+"This build of DartBox does not support emulating the architecture of this VM." = "このビルドのDartBoxは、この仮想マシンのアーキテクチャのエミュレーションには対応していません。";
 "Failed to access drive image path." = "ドライブイメージパスのアクセスに失敗しました。";
 "Failed to access shared directory." = "共有ディレクトリのアクセスに失敗しました。";
 "The virtual machine is in an invalid state." = "仮想マシンが無効な状態です。";
@@ -344,11 +344,11 @@
 "To capture input or to release the capture, press Command and Option at the same time." = "入力をキャプチャまたはキャプチャを解除するには、コマンドとオプションを同時に押します。";
 
 // AppDelegate.swift
-"Quitting UTM will kill all running VMs." = "UTMを終了すると、すべての仮想マシンが強制終了します。";
+"Quitting DartBox will kill all running VMs." = "DartBoxを終了すると、すべての仮想マシンが強制終了します。";
 
 // SettingsView.swift
 "Application" = "アプリケーション";
-"Keep UTM running after last window is closed and all VMs are shut down" = "最後のウインドウが閉じられ、すべての仮想マシンがシステム終了した後もUTMを実行し続ける";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "最後のウインドウが閉じられ、すべての仮想マシンがシステム終了した後もDartBoxを実行し続ける";
 "Show dock icon" = "Dockアイコンを表示";
 "Show menu bar icon" = "メニューバーアイコンを表示";
 "Prevent system from sleeping when any VM is running" = "仮想マシン実行中にシステムがスリープしないようにする";
@@ -408,13 +408,13 @@
 "This virtual machine cannot be run on this machine." = "この仮想マシンはこのマシンでは実行できません。";
 
 // UTMMenuBarExtraScene.swift
-"Show UTM" = "UTMを表示";
+"Show DartBox" = "DartBoxを表示";
 "Show the main window." = "メインウインドウを表示します。";
 "Hide dock icon on next launch" = "次回起動時にDockアイコンを非表示にする";
-"Requires restarting UTM to take affect." = "変更を適用するには、UTMを再起動する必要があります。";
+"Requires restarting DartBox to take effect." = "変更を適用するには、DartBoxを再起動する必要があります。";
 "No virtual machines found." = "仮想マシンが見つかりません。";
 "Quit" = "終了";
-"Terminate UTM and stop all running VMs." = "UTMを終了し、すべての実行中の仮想マシンを停止します。";
+"Terminate DartBox and stop all running VMs." = "DartBoxを終了し、すべての実行中の仮想マシンを停止します。";
 "Start" = "開始";
 "Stop" = "停止";
 "Suspend" = "サスペンド";
@@ -560,7 +560,7 @@
 
 // SavePanel.swift
 "Select where to save debug log:" = "デバッグログの保存先を選択してください:";
-"Select where to save UTM Virtual Machine:" = "UTM仮想マシンの保存先を選択してください:";
+"Select where to save the virtual machine:" = "DartBox仮想マシンの保存先を選択してください:";
 "Select where to export QEMU command:" = "QEMUコマンドの書き出し先を選択してください:";
 
 
@@ -740,7 +740,7 @@
 "If enabled, the default input devices will be emulated on the USB bus." = "有効にすると、デフォルトの入力デバイスがUSBバス上でエミュレートされます。";
 "USB Support" = "対応USB";
 "USB Sharing" = "USB共有";
-"USB sharing not supported in this build of UTM." = "USB共有はこのビルドのUTMでは対応していません。";
+"USB sharing is not available in DartBox." = "USB共有はこのビルドのDartBoxでは対応していません。";
 "Share USB devices from host" = "ホストからUSBデバイスを共有";
 "Maximum Shared USB Devices" = "最大共有USBデバイス数";
 "Additional Settings" = "その他の設定";
@@ -828,7 +828,7 @@
 "Your device has %llu MB of memory and the estimated usage is %llu MB." = "お使いのデバイスは%1$llu MBのメモリを搭載しており、推定使用量は%2$llu MBです。";
 "Any unsaved changes will be lost." = "保存されていない変更内容は失われます。";
 "Architecture" = "アーキテクチャ";
-"The selected architecture is unsupported in this version of UTM." = "選択されたアーキテクチャはこのバージョンのUTMでは対応していません。";
+"The selected architecture is unsupported in this version of DartBox." = "選択されたアーキテクチャはこのバージョンのDartBoxでは対応していません。";
 "Hide Unused…" = "未使用を非表示…";
 "Show All…" = "すべてを表示…";
 
@@ -881,7 +881,7 @@
 "Create a new VM" = "新規仮想マシンを作成します";
 
 // VMPlaceholderView.swift
-"Welcome to UTM" = "ようこそUTMへ";
+"Welcome to DartBox" = "ようこそDartBoxへ";
 "Create a New Virtual Machine" = "新規仮想マシンを作成";
 "Browse UTM Gallery" = "UTMギャラリーをブラウズ";
 "User Guide" = "ユーザガイド";
@@ -908,7 +908,7 @@
 "Run selected VM" = "選択した仮想マシンを実行します";
 "Edit selected VM" = "選択した仮想マシンを編集します";
 "Preferences" = "環境設定";
-"Show UTM preferences" = "UTM環境設定を表示します";
+"Show DartBox settings" = "DartBox環境設定を表示します";
 
 // VMWizardDrivesView.swift
 "Storage" = "ストレージ";
@@ -975,7 +975,7 @@
 
 // VMWizardSharingView.swift
 "Shared Directory Path" = "共有ディレクトリパス";
-"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. See UTM support pages for more details." = "仮想マシン内部でアクセスできるようにするディレクトリを選択してください（オプション）。共有ディレクトリの対応はゲストのオペレーティングシステムによって異なり、追加のゲストドライバのインストールが必要になる場合があることに注意してください。詳細については、UTMサポートページを参照してください。";
+"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. Sandbox Mode blocks shared directories unless you allow them in Settings." = "仮想マシン内部でアクセスできるようにするディレクトリを選択してください（オプション）。共有ディレクトリの対応はゲストのオペレーティングシステムによって異なり、追加のゲストドライバのインストールが必要になる場合があることに注意してください。詳細については、DartBoxサポートページを参照してください。";
 "Share is read only" = "共有を読み出しのみにする";
 
 // VMWizardStartView.swift
@@ -1030,7 +1030,7 @@
 "Cancel Download" = "ダウンロードをキャンセル";
 
 // UTMUnavailableVMView.swift
-"This virtual machine must be re-added to UTM by opening it with Finder. You can find it at the path: %@" = "この仮想マシンはFinderで開いてUTMに再度追加する必要があります。次のパスにあります: %@";
+"This virtual machine must be re-added to DartBox by opening it with Finder. You can find it at the path: %@" = "この仮想マシンはFinderで開いてDartBoxに再度追加する必要があります。次のパスにあります: %@";
 "This virtual machine cannot be found at: %@" = "この仮想マシンは次の場所で見つけられません: %@";
 
 // UTMTips.swift
@@ -1050,7 +1050,7 @@
 "This virtual machine is currently unavailable, make sure it is not open in another session." = "この仮想マシンは現在使用できません。別のセッションで開かれていないことを確認してください。";
 "Failed to clone VM." = "仮想マシンの複製に失敗しました。";
 "Unable to add a shortcut to the new location." = "新しい場所にショートカットを追加できません。";
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "この仮想マシンは読み込めません。構成が無効であるか、新しいバージョンのUTM、またはこのバージョンのUTMと互換性のないプラットフォームで作成されています。";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "この仮想マシンは読み込めません。構成が無効であるか、新しいバージョンのDartBox、またはこのバージョンのDartBoxと互換性のないプラットフォームで作成されています。";
 "Failed to parse imported VM." = "読み込まれた仮想マシンの解析に失敗しました。";
 "Cannot find AltServer for JIT enable. You cannot run VMs until JIT is enabled." = "JITを有効にするためのAltServerを見つけられません。JITが有効になるまで仮想マシンを実行できません。";
 "AltJIT error: %@" = "AltJITエラー: %@";
@@ -1062,7 +1062,7 @@
 "Failed to reconnect to the server." = "サーバへの再接続に失敗しました。";
 
 // UTMDownloadVMTask.swift
-"There is no UTM file in the downloaded ZIP archive." = "ダウンロードされたZIPアーカイブ内にUTMファイルがありません。";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "ダウンロードされたZIPアーカイブ内にDartBoxファイルがありません。";
 "Failed to parse the downloaded VM." = "ダウンロードされた仮想マシンの解析に失敗しました。";
 
 // UTMDownloadSupportToolsTask.swift
@@ -1136,7 +1136,7 @@
 /* Scripting */
 
 // UTMScriptingUSBDeviceImpl.swift
-"UTM is not ready to accept commands." = "UTMはコマンドを受け入れる準備ができていません。";
+"DartBox is not ready to accept commands." = "DartBoxはコマンドを受け入れる準備ができていません。";
 "The device cannot be found." = "デバイスが見つかりません。";
 "The device is not currently connected." = "デバイスが現在接続されていません。";
 
@@ -1162,7 +1162,7 @@
 "No architecture specified in the configuration." = "構成にアーキテクチャが指定されていません。";
 
 // UTMScriptingImportCommand.swift
-"A valid UTM file must be specified." = "有効なUTMファイルを指定する必要があります。";
+"A valid virtual machine (.utm) must be specified." = "有効なDartBoxファイルを指定する必要があります。";
 "No file specified in the command." = "コマンドにファイルが指定されていません。";
 
 

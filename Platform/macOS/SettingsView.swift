@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,13 +19,13 @@ import SwiftUI
 
 struct SettingsView: View {
     private enum Selection: CaseIterable, Identifiable {
+        case sandbox
         case application
         case display
         case sound
         case input
         case network
         case file
-        case server
 
         var id: Self {
             return self
@@ -32,6 +33,8 @@ struct SettingsView: View {
 
         var title: LocalizedStringKey {
             switch self {
+            case .sandbox:
+                return "Sandbox"
             case .application:
                 return "Application"
             case .display:
@@ -44,13 +47,13 @@ struct SettingsView: View {
                 return "Network"
             case .file:
                 return "File"
-            case .server:
-                return "Server"
             }
         }
 
         var systemImage: String {
             switch self {
+            case .sandbox:
+                return "lock.shield"
             case .application:
                 return "app.badge"
             case .display:
@@ -63,14 +66,14 @@ struct SettingsView: View {
                 return "network"
             case .file:
                 return "folder"
-            case .server:
-                return "server.rack"
             }
         }
 
         @ViewBuilder
         var view: some View {
             switch self {
+            case .sandbox:
+                DartSandboxSettingsView()
             case .application:
                 ApplicationSettingsView()
             case .display:
@@ -83,13 +86,11 @@ struct SettingsView: View {
                 NetworkSettingsView()
             case .file:
                 FileSettingsView()
-            case .server:
-                ServerSettingsView()
             }
         }
     }
 
-    @State private var selection: Selection = .application
+    @State private var selection: Selection = .sandbox
 
     var body: some View {
         if #available(macOS 26, *) {
@@ -152,7 +153,7 @@ struct ApplicationSettingsView: View {
     var body: some View {
         Form {
             Toggle(isOn: $isKeepRunningAfterLastWindowClosed, label: {
-                Text("Keep UTM running after last window is closed and all VMs are shut down")
+                Text("Keep DartBox running after last window is closed and all VMs are shut down")
             })
             if #available(macOS 13, *) {
                 Toggle(isOn: $isDockIconHidden.inverted, label: {
@@ -175,7 +176,7 @@ struct ApplicationSettingsView: View {
                 Text("Request Power Down").tag(UTMQuitPolicy.requestPowerDown.rawValue)
             }
             .fixedSize(horizontal: true, vertical: false)
-            .help("Choose whether UTM saves the state of running virtual machines or requests that their guest operating systems shut down when UTM quits.")
+            .help("Choose whether DartBox saves the state of running virtual machines or requests that their guest operating systems shut down when DartBox quits.")
             Toggle(isOn: $isNoQuitConfirmation, label: {
                 Text("Do not show confirmation when closing a running VM")
             }).help("Closing a VM without properly shutting it down could result in data loss.")
@@ -404,7 +405,7 @@ struct InputSettingsView: View {
 }
 
 struct NetworkSettingsView: View {
-    @AppStorage("IsRegenerateMACOnClone") var isRegenerateMACOnClone = false
+    @AppStorage("IsRegenerateMACOnClone") var isRegenerateMACOnClone = true
     @AppStorage("HostNetworks") var hostNetworksData: Data = Data()
     @State private var hostNetworks: [UTMConfigurationHostNetwork] = []
     @State private var selectedID: UUID?
@@ -493,68 +494,6 @@ struct FileSettingsView: View {
                 Toggle(isOn: $isUseFileLock) {
                     Text("Lock drive images when in use")
                 }.help("If enabled, all writable drive images will be locked when the VM is running. Read-only drive images will not be locked.")
-            }
-        }
-    }
-}
-
-struct ServerSettingsView: View {
-    private let defaultPort = 21589
-
-    @AppStorage("ServerAutostart") var isServerAutostart: Bool = false
-    @AppStorage("ServerExternal") var isServerExternal: Bool = false
-    @AppStorage("ServerAutoblock") var isServerAutoblock: Bool = false
-    @AppStorage("ServerPort") var serverPort: Int = 0
-    @AppStorage("ServerPasswordRequired") var isServerPasswordRequired: Bool = false
-    @AppStorage("ServerPassword") var serverPassword: String = ""
-
-    // note it is okay to store the server password in plaintext in the settings plist because if the attacker is able to see the password,
-    // they can gain execution in UTM application context... which is the context needed to read the password.
-
-    var body: some View {
-        Form {
-            Section(header: Text("Startup")) {
-                Toggle("Automatically start UTM server", isOn: $isServerAutostart)
-            }
-            Section(header: Text("Network")) {
-                Toggle("Reject unknown connections by default", isOn: $isServerAutoblock)
-                    .help("If checked, you will not be prompted about any unknown connection and they will be rejected.")
-                Toggle("Allow access from external clients", isOn: $isServerExternal)
-                    .help("By default, the server is only available on LAN but setting this will use UPnP/NAT-PMP to port forward to WAN.")
-                    .onChange(of: isServerExternal) { newValue in
-                        if newValue {
-                            if serverPort == 0 {
-                                serverPort = defaultPort
-                            }
-                            if !isServerPasswordRequired {
-                                isServerPasswordRequired = true
-                            }
-                        }
-                    }
-                NumberTextField("", number: $serverPort, prompt: "Any")
-                    .frame(width: 80)
-                    .multilineTextAlignment(.trailing)
-                    .help("Specify a port number to listen on. This is required if external clients are permitted.")
-                    .onChange(of: serverPort) { newValue in
-                        if newValue == 0 {
-                            isServerExternal = false
-                        }
-                        if newValue < 0 || newValue >= UInt16.max {
-                            serverPort = defaultPort
-                        }
-                    }
-            }
-            Section(header: Text("Authentication")) {
-                Toggle("Require Password", isOn: $isServerPasswordRequired)
-                    .disabled(isServerExternal)
-                    .help("If enabled, clients must enter a password. This is required if you want to access the server externally.")
-                    .onChange(of: isServerPasswordRequired) { newValue in
-                        if newValue && serverPassword.count == 0 {
-                            serverPassword = .random(length: 32)
-                        }
-                    }
-                TextField("Password", text: $serverPassword)
-                    .disabled(!isServerPasswordRequired)
             }
         }
     }

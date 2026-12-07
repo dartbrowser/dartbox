@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -51,7 +52,7 @@ fileprivate struct WrappedVMDetailsView: View {
     
     var body: some View {
         VStack(alignment: .center) {
-            Text(isAccessible ? "This virtual machine must be re-added to UTM by opening it with Finder. You can find it at the path: \(path)"
+            Text(isAccessible ? "This virtual machine must be re-added to DartBox by opening it with Finder. You can find it at the path: \(path)"
                  : "This virtual machine cannot be found at: \(path)")
                 .lineLimit(nil)
                 .padding()

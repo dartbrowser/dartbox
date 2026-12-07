@@ -1,5 +1,6 @@
 //
 // Copyright © 2024 naveenrajm7. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -63,8 +64,8 @@ class UTMScriptingImportCommand: NSCreateCommand, UTMScriptable {
         
         var errorDescription: String? {
             switch self {
-            case .notReady: return NSLocalizedString("UTM is not ready to accept commands.", comment: "UTMScriptingAppDelegate")
-            case .fileNotFound: return NSLocalizedString("A valid UTM file must be specified.", comment: "UTMScriptingAppDelegate")
+            case .notReady: return NSLocalizedString("DartBox is not ready to accept commands.", comment: "UTMScriptingAppDelegate")
+            case .fileNotFound: return NSLocalizedString("A valid virtual machine (.utm) must be specified.", comment: "UTMScriptingAppDelegate")
             case .fileNotSpecified: return NSLocalizedString("No file specified in the command.", comment: "UTMScriptingAppDelegate")
             }
         }

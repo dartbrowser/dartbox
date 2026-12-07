@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified by Dart Browser for DartBox: product names and bundle identifiers.
 set -e
 
 command -v realpath >/dev/null 2>&1 || realpath() {
@@ -18,7 +19,7 @@ usage () {
     exit 1
 }
 
-PRODUCT_BUNDLE_PREFIX="com.utmapp"
+PRODUCT_BUNDLE_PREFIX="com.dartbrowser.dartbox"
 TEAM_IDENTIFIER=
 ARCH=arm64
 OUTPUT=$PWD
@@ -125,15 +126,17 @@ if [ "$SDK" == "macosx" ]; then
         TEAM_ID_PREFIX="${TEAM_IDENTIFIER}."
     fi
 
-    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.UTM" "$UTM_ENTITLEMENTS"
-    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.UTM" "$HELPER_ENTITLEMENTS"
-    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.UTM" "$CLI_ENTITLEMENTS"
+    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.DartBox" "$UTM_ENTITLEMENTS"
+    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.DartBox" "$HELPER_ENTITLEMENTS"
+    /usr/libexec/PlistBuddy -c "Set :com.apple.security.application-groups:0 ${TEAM_ID_PREFIX}${PRODUCT_BUNDLE_PREFIX}.DartBox" "$CLI_ENTITLEMENTS"
+    # the scripting target is a dictionary key, which codesign does not expand like Xcode does
+    sed -i '' "s/\$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox)/${PRODUCT_BUNDLE_PREFIX}/g" "$CLI_ENTITLEMENTS"
     # nested bundles must be signed before the XPC service that contains them
     codesign --force --sign - --entitlements "$LAUNCHER_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/XPCServices/QEMUHelper.xpc/Contents/MacOS/QEMULauncher.app/Contents/MacOS/QEMULauncher"
     codesign --force --sign - --entitlements "$RENDERER_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/XPCServices/QEMUHelper.xpc/Contents/MacOS/QEMURenderServer.app/Contents/MacOS/QEMURenderServer"
     codesign --force --sign - --entitlements "$HELPER_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/XPCServices/QEMUHelper.xpc/Contents/MacOS/QEMUHelper"
-    codesign --force --sign - --entitlements "$CLI_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/MacOS/utmctl"
-    codesign --force --sign - --entitlements "$UTM_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/MacOS/UTM"
+    codesign --force --sign - --entitlements "$CLI_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/MacOS/dartctl"
+    codesign --force --sign - --entitlements "$UTM_ENTITLEMENTS" --timestamp=none --options runtime "$BUILT_PATH/Contents/MacOS/DartBox"
     rm "$UTM_ENTITLEMENTS"
     rm "$LAUNCHER_ENTITLEMENTS"
     rm "$RENDERER_ENTITLEMENTS"

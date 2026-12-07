@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -194,7 +195,7 @@ import ScriptingBridge
     @objc optional func importNew(_ new_: NSNumber!, from: URL!) -> SBObject // Import a new virtual machine from a file.
     @objc optional func virtualMachines() -> SBElementArray
     @objc optional var autoTerminate: Bool { get } // Auto terminate the application when all windows are closed?
-    @objc optional var UTMVersion: String { get } // The version number of UTM.
+    @objc optional var UTMVersion: String { get } // The version number of DartBox.
     @objc optional func setAutoTerminate(_ autoTerminate: Bool) // Auto terminate the application when all windows are closed?
     @objc optional func usbDevices() -> SBElementArray
 }
@@ -245,7 +246,7 @@ extension SBObject: UTMScriptingWindow {}
     @objc optional func suspendSaving(_ saving: Bool) // Suspend a running virtual machine to memory.
     @objc optional func stopBy(_ by: UTMScriptingStopMethod) // Shuts down a running virtual machine.
     @objc optional func createSnapshotNamed(_ named: String!) -> UTMScriptingSnapshot // Save the current state of a virtual machine as a new snapshot. A running QEMU virtual machine is saved along with its running state, otherwise only the disks are.
-    @objc optional func scanSnapshots() // Look through the disk images of a virtual machine for snapshots that UTM does not know about yet, and mark the ones whose data has gone missing. Only needed for snapshots made by other tools.
+    @objc optional func scanSnapshots() // Look through the disk images of a virtual machine for snapshots that DartBox does not know about yet, and mark the ones whose data has gone missing. Only needed for snapshots made by other tools.
     @objc optional func installGuestTools() // Put the guest tools in the virtual machine's empty removable drive, as Install Windows Guest Tools does: the latest tools are downloaded first when they are missing or out of date. Returns once they are mounted (a stopped virtual machine gets them at its next start), so a download can take longer than the default Apple Event timeout: use a with timeout block. Does nothing when they are already mounted. QEMU backend only.
     @objc optional func discardSavedState() // Throw away the state a suspended virtual machine would resume from, so that it starts up normally instead. Snapshots are not affected.
     @objc optional func delete() // Delete a virtual machine. All data will be deleted, there is no confirmation!
@@ -255,7 +256,7 @@ extension SBObject: UTMScriptingWindow {}
     @objc optional func executeAt(_ at: String!, withArguments: [String]!, withEnvironment: [String]!, usingInput: String!, base64Encoding: Bool, outputCapturing: Bool) -> UTMScriptingGuestProcess // Execute a command or script on the guest.
     @objc optional func queryIp() -> [Any] // Query the guest for all IP addresses on its network interfaces (excluding loopback).
     @objc optional func updateConfigurationWith(_ with: Any!) // Update the configuration of the virtual machine. The VM must be in the stopped state.
-    @objc optional func reloadConfiguration() // Reload the configuration of the virtual machine from disk, discarding any unsaved in-memory changes. Useful when the .utm bundle has been modified externally (e.g. by an automation tool) and UTM's cached configuration needs to be refreshed. The VM must be in the stopped state.
+    @objc optional func reloadConfiguration() // Reload the configuration of the virtual machine from disk, discarding any unsaved in-memory changes. Useful when the .utm bundle has been modified externally (e.g. by an automation tool) and DartBox's cached configuration needs to be refreshed. The VM must be in the stopped state.
     @objc optional func updateRegistryWith(_ with: [URL]!) // Update the registry of the virtual machine.
     @objc optional func captureScreenTo(_ to: URL!) // Save an image of the primary display of a running virtual machine as a PNG file. On the QEMU backend the display does not need to be visible on the host; on the Apple backend its window must be open.
     @objc optional func inputScanCodeCodes(_ codes: [NSNumber]!) // Send raw PC AT scan codes (set 1). On the Apple backend they are translated to the matching Mac keys.

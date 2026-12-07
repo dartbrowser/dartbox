@@ -1,5 +1,6 @@
 //
 // Copyright © 2023 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -178,7 +179,7 @@ class UTMScriptingCreateCommand: NSCreateCommand, UTMScriptable {
         
         var errorDescription: String? {
             switch self {
-            case .notReady: return NSLocalizedString("UTM is not ready to accept commands.", comment: "UTMScriptingAppDelegate")
+            case .notReady: return NSLocalizedString("DartBox is not ready to accept commands.", comment: "UTMScriptingAppDelegate")
             case .backendNotFound: return NSLocalizedString("A valid backend must be specified.", comment: "UTMScriptingAppDelegate")
             case .backendNotSupported: return NSLocalizedString("This backend is not supported on your machine.", comment: "UTMScriptingAppDelegate")
             case .configurationNotFound: return NSLocalizedString("A valid configuration must be specified.", comment: "UTMScriptingAppDelegate")

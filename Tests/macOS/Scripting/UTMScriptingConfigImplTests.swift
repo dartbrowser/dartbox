@@ -1,5 +1,6 @@
 //
 // Copyright © 2026 Turing Software, LLC. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -271,14 +272,14 @@ import XCTest
 
     func testNetworkRecordsAddUpdateAndRemoveByIndex() throws {
         let config = configuration()
-        XCTAssertEqual(config.networks[0].mode, .shared, "the macOS default, so the update below is observable")
+        XCTAssertEqual(config.networks[0].mode, .emulated, "the DartBox default, so the update below is observable")
         let records: [[AnyHashable: Any]] = [
-            ["index": 0, "mode": UTMScriptingQemuNetworkMode.emulated.rawValue, "address": "52:54:00:aa:bb:cc"],
+            ["index": 0, "mode": UTMScriptingQemuNetworkMode.shared.rawValue, "address": "52:54:00:aa:bb:cc"],
             ["mode": UTMScriptingQemuNetworkMode.host.rawValue],
         ]
         try UTMScriptingConfigImpl(config).updateConfiguration(from: ["networkInterfaces": records])
         XCTAssertEqual(config.networks.count, 2)
-        XCTAssertEqual(config.networks[0].mode, .emulated)
+        XCTAssertEqual(config.networks[0].mode, .shared)
         XCTAssertEqual(config.networks[0].macAddress, "52:54:00:aa:bb:cc")
         XCTAssertEqual(config.networks[1].mode, .host)
         try UTMScriptingConfigImpl(config).updateConfiguration(from: ["networkInterfaces": [["index": 1]]])

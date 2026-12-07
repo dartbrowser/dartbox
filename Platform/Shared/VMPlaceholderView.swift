@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -42,7 +43,7 @@ fileprivate struct VMPlaceholderViewOld: View {
 
 @available(iOS 16, macOS 13, *)
 fileprivate struct VMPlaceholderViewNew: View {
-    @Environment(\.openWindow) private var openWindow
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack {
@@ -56,8 +57,8 @@ fileprivate struct VMPlaceholderViewNew: View {
                 }
                 #if os(macOS)
                 GridRow {
-                    TileButton(Label(String.server, systemImage: "server.rack"), width: nil, height: 50, compact: true) {
-                        openWindow(id: "server")
+                    TileButton(Label(String.agents, systemImage: "sparkles"), width: nil, height: 50, compact: true) {
+                        openURL(DartBox.agentGuideURL)
                     }
                     .gridCellColumns(2)
                     .gridCellUnsizedAxes(.horizontal)
@@ -71,7 +72,7 @@ fileprivate struct VMPlaceholderViewNew: View {
 fileprivate struct Title: View {
     var body: some View {
         HStack {
-            Text("Welcome to UTM").font(.title)
+            Text("Welcome to DartBox").font(.title)
         }
     }
 }
@@ -94,10 +95,10 @@ fileprivate struct SecondRow: View {
 
     var body: some View {
         TileButton(Label(String.guide, systemImage: "book.circle")) {
-            openURL(URL(string: "https://docs.getutm.app/basics/basics/")!)
+            openURL(DartBox.documentationURL)
         }
         TileButton(Label(String.support, systemImage: "questionmark.circle")) {
-            openURL(URL(string: "https://docs.getutm.app/")!)
+            openURL(DartBox.supportURL)
         }
     }
 }
@@ -107,7 +108,7 @@ fileprivate extension String {
     static let open = NSLocalizedString("Open Existing Virtual Machine", comment: "Welcome view")
     static let guide = NSLocalizedString("User Guide", comment: "Welcome view")
     static let support = NSLocalizedString("Support", comment: "Welcome view")
-    static let server = NSLocalizedString("Server", comment: "Server view")
+    static let agents = NSLocalizedString("Run AI Agents in DartBox", comment: "Welcome view")
 }
 
 private struct TileButton: View {

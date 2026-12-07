@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +28,7 @@ class UTMDownloadVMTask: UTMDownloadTask {
     static private func name(for url: URL) -> String {
         /// try to detect the filename from the URL
         let filename = url.lastPathComponent
-        var nameWithoutZIP = "UTM Virtual Machine"
+        var nameWithoutZIP = "Virtual Machine"
         /// Try to get the start index of the `.zip` part of the filename
         if let index = filename.range(of: ".zip", options: [])?.lowerBound {
             nameWithoutZIP = String(filename[..<index])
@@ -138,7 +139,7 @@ class UTMDownloadVMTask: UTMDownloadTask {
     
     private class UnzipNoUTMFileError: LocalizedError {
         var errorDescription: String? {
-            NSLocalizedString("There is no UTM file in the downloaded ZIP archive.", comment: "Error shown when importing a ZIP file from web that doesn't contain a UTM Virtual Machine.")
+            NSLocalizedString("There is no virtual machine (.utm) in the downloaded ZIP archive.", comment: "Error shown when importing a ZIP file from web that doesn't contain a UTM Virtual Machine.")
         }
     }
     

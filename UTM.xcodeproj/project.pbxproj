@@ -293,7 +293,7 @@
 		84CF5DF3288E433F00D01721 /* SwiftUIVisualEffects in Frameworks */ = {isa = PBXBuildFile; productRef = 84CF5DF2288E433F00D01721 /* SwiftUIVisualEffects */; };
 		84CF5DF5288F558400D01721 /* VMToolbarDriveMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CF5DF4288F558400D01721 /* VMToolbarDriveMenuView.swift */; };
 		84E3A8F3293DB37E0024A740 /* UTMCtl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E3A8F2293DB37E0024A740 /* UTMCtl.swift */; };
-		84E3A8FB293DB7240024A740 /* utmctl in Embed CLI Tool */ = {isa = PBXBuildFile; fileRef = 84E3A8F0293DB37E0024A740 /* utmctl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		84E3A8FB293DB7240024A740 /* dartctl in Embed CLI Tool */ = {isa = PBXBuildFile; fileRef = 84E3A8F0293DB37E0024A740 /* dartctl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		84E3A900293DBC290024A740 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 84E3A8FF293DBC290024A740 /* ArgumentParser */; };
 		84E3A91B2946D2590024A740 /* UTMMenuBarExtraScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E3A91A2946D2590024A740 /* UTMMenuBarExtraScene.swift */; };
 		84E6F6FD289319AE00080EEF /* VMToolbarDisplayMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E6F6FC289319AE00080EEF /* VMToolbarDisplayMenuView.swift */; };
@@ -1016,7 +1016,6 @@
 		CEDD11C12B7C74D7004DDAC6 /* SwiftPortmap in Frameworks */ = {isa = PBXBuildFile; productRef = CEDD11C02B7C74D7004DDAC6 /* SwiftPortmap */; };
 		CEDF83F9258AE24E0030E4AC /* UTMPasteboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDF83F8258AE24E0030E4AC /* UTMPasteboard.swift */; };
 		CEDF83FA258AE24E0030E4AC /* UTMPasteboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDF83F8258AE24E0030E4AC /* UTMPasteboard.swift */; };
-		CEE06B272B2FC89400A811AE /* UTMServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE06B262B2FC89400A811AE /* UTMServerView.swift */; };
 		CEE06B292B30013500A811AE /* UTMRemoteConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE06B282B30013500A811AE /* UTMRemoteConnectView.swift */; };
 		CEE7E936287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = CEE7E934287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.m */; };
 		CEE7E937287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = CEE7E934287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.m */; };
@@ -1453,6 +1452,12 @@
 		8E4C2B7A3D9F4A16B5E0C7D3 /* VMMetalViewKeyboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D2A9C4E1B8F4E7A9C3D5B21 /* VMMetalViewKeyboardTests.swift */; };
 		9C7E4A1B2D3F4C5E8B6A0F13 /* VMDisplayAppleScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E3B9F2A1C4D4E7B8A5F0D21 /* VMDisplayAppleScreenshotTests.swift */; };
 		5C2E8F1A9D7B4C36B0A4E7D2 /* UTMAppleConfigurationAudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A4D1E7C3B6F4D58A2C8F0E1 /* UTMAppleConfigurationAudioTests.swift */; };
+		9AD9E39E87B91DECCF71B88F /* DartBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */; };
+		4C7BD7CBB49ABA688BDDEAE3 /* DartBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */; };
+		9EE6E3BBF4130E8FBC2E2B75 /* DartBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */; };
+		46D208E0C8BCC32443E7D98C /* DartBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */; };
+		6539B9691BA2821269568E8E /* DartSandboxSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC78CBA73441CAB2FB4E0090 /* DartSandboxSettingsView.swift */; };
+		7F3C5B7B627BCBD145178232 /* DartCtlSessions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECA3C23A4FB34BF88EABAC0 /* DartCtlSessions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1574,7 +1579,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				84E3A8FB293DB7240024A740 /* utmctl in Embed CLI Tool */,
+				84E3A8FB293DB7240024A740 /* dartctl in Embed CLI Tool */,
 			);
 			name = "Embed CLI Tool";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2079,7 +2084,7 @@
 		84CE3DB02904C7A100FF068B /* UTMSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsView.swift; sourceTree = "<group>"; };
 		84CF5DD2288DCE6400D01721 /* VMDisplayHostedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayHostedView.swift; sourceTree = "<group>"; };
 		84CF5DF4288F558400D01721 /* VMToolbarDriveMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMToolbarDriveMenuView.swift; sourceTree = "<group>"; };
-		84E3A8F0293DB37E0024A740 /* utmctl */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = utmctl; sourceTree = BUILT_PRODUCTS_DIR; };
+		84E3A8F0293DB37E0024A740 /* dartctl */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = dartctl; sourceTree = BUILT_PRODUCTS_DIR; };
 		84E3A8F2293DB37E0024A740 /* UTMCtl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMCtl.swift; sourceTree = "<group>"; };
 		84E3A8F7293DB3B60024A740 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		84E3A8F8293DB42B0024A740 /* utmctl.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = utmctl.entitlements; sourceTree = "<group>"; };
@@ -2206,7 +2211,7 @@
 		CE2D641822653C7500FC7E63 /* spice-server.1.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "spice-server.1.framework"; path = "$(SYSROOT_DIR)/Frameworks/spice-server.1.framework"; sourceTree = "<group>"; };
 		CE2D641922653C7600FC7E63 /* pixman-1.0.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "pixman-1.0.framework"; path = "$(SYSROOT_DIR)/Frameworks/pixman-1.0.framework"; sourceTree = "<group>"; };
 		CE2D93BE24AD46670059923A /* UTM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UTM.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CE2D951C24AD48BE0059923A /* UTM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UTM.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE2D951C24AD48BE0059923A /* DartBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DartBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE2D953724AD4F980059923A /* VMConfigDisplayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VMConfigDisplayView.swift; sourceTree = "<group>"; };
 		CE2D953824AD4F980059923A /* VMToolbarModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VMToolbarModifier.swift; sourceTree = "<group>"; };
 		CE2D953924AD4F980059923A /* VMConfigQEMUView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VMConfigQEMUView.swift; sourceTree = "<group>"; };
@@ -2395,7 +2400,6 @@
 		CEE0420B244117040001680F /* UTMLegacyQemuConfiguration+Display.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UTMLegacyQemuConfiguration+Display.m"; sourceTree = "<group>"; };
 		CEE0421024418F2E0001680F /* UTMLegacyQemuConfiguration+Miscellaneous.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UTMLegacyQemuConfiguration+Miscellaneous.h"; sourceTree = "<group>"; };
 		CEE0421124418F2E0001680F /* UTMLegacyQemuConfiguration+Miscellaneous.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UTMLegacyQemuConfiguration+Miscellaneous.m"; sourceTree = "<group>"; };
-		CEE06B262B2FC89400A811AE /* UTMServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMServerView.swift; sourceTree = "<group>"; };
 		CEE06B282B30013500A811AE /* UTMRemoteConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMRemoteConnectView.swift; sourceTree = "<group>"; };
 		CEE7E934287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UTMLegacyQemuConfiguration+Constants.m"; sourceTree = "<group>"; };
 		CEE7E935287CFDB100282049 /* UTMLegacyQemuConfiguration+Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UTMLegacyQemuConfiguration+Constants.h"; sourceTree = "<group>"; };
@@ -2527,6 +2531,9 @@
 		6D2A9C4E1B8F4E7A9C3D5B21 /* VMMetalViewKeyboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMMetalViewKeyboardTests.swift; sourceTree = "<group>"; };
 		6E3B9F2A1C4D4E7B8A5F0D21 /* VMDisplayAppleScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayAppleScreenshotTests.swift; sourceTree = "<group>"; };
 		9A4D1E7C3B6F4D58A2C8F0E1 /* UTMAppleConfigurationAudioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMAppleConfigurationAudioTests.swift; sourceTree = "<group>"; };
+		B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DartBox.swift; sourceTree = "<group>"; };
+		FC78CBA73441CAB2FB4E0090 /* DartSandboxSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DartSandboxSettingsView.swift; sourceTree = "<group>"; };
+		AECA3C23A4FB34BF88EABAC0 /* DartCtlSessions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DartCtlSessions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -3010,6 +3017,7 @@
 		84E3A8F1293DB37E0024A740 /* utmctl */ = {
 			isa = PBXGroup;
 			children = (
+				AECA3C23A4FB34BF88EABAC0 /* DartCtlSessions.swift */,
 				84E3A8F8293DB42B0024A740 /* utmctl.entitlements */,
 				84E3A8F9293DB4D40024A740 /* utmctl-unsigned.entitlements */,
 				84E3A8F2293DB37E0024A740 /* UTMCtl.swift */,
@@ -3203,6 +3211,7 @@
 		CE2D953B24AD4F980059923A /* macOS */ = {
 			isa = PBXGroup;
 			children = (
+				FC78CBA73441CAB2FB4E0090 /* DartSandboxSettingsView.swift */,
 				CE1BD9FA24F4825C0022A468 /* Display */,
 				CEECE13B25E47D9500A2AAB8 /* AppDelegate.swift */,
 				CEB20EE9282053320033EFB5 /* DoubleClickHandler.swift */,
@@ -3211,7 +3220,6 @@
 				CEBBF1A624B5730F00C15049 /* UTMDataExtension.swift */,
 				84E3A91A2946D2590024A740 /* UTMMenuBarExtraScene.swift */,
 				CEB54C802931C43F000D2AA9 /* UTMPatches.swift */,
-				CEE06B262B2FC89400A811AE /* UTMServerView.swift */,
 				8401FD9F269D266E00265F0D /* VMConfigAppleBootView.swift */,
 				8401FDA3269D43CF00265F0D /* VMConfigAppleDisplayView.swift */,
 				8401FDAF269E1F7F00265F0D /* VMConfigAppleDriveCreateView.swift */,
@@ -3360,12 +3368,12 @@
 			isa = PBXGroup;
 			children = (
 				CE2D93BE24AD46670059923A /* UTM.app */,
-				CE2D951C24AD48BE0059923A /* UTM.app */,
+				CE2D951C24AD48BE0059923A /* DartBox.app */,
 				CEBDA1DA24D8BDDA0010B5EC /* QEMUHelper.xpc */,
 				CEA45FB9263519B5002FA97D /* UTM SE.app */,
 				CE9A352D26533A51005077CF /* JailbreakInterposer.framework */,
 				8401FD62269BE9C500265F0D /* QEMULauncher.app */,
-				84E3A8F0293DB37E0024A740 /* utmctl */,
+				84E3A8F0293DB37E0024A740 /* dartctl */,
 				CEF7F6D32AEEDCC400E34952 /* UTM Remote.app */,
 				CEA3EDFA30168B9000AAA8E4 /* QEMURenderServer.app */,
 				84A57CB130641C6800BA5139 /* iOSHelper.appex */,
@@ -3381,6 +3389,7 @@
 		CE5F1659226138AB00F3D56B /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				B4E0AA943CC96A32B5EB4A63 /* DartBox.swift */,
 				CE2D955624AD4F980059923A /* Swift-Bridging-Header.h */,
 				CE88A09B2E1DDB4200EAA28E /* UTMASIFImage.h */,
 				CE88A09C2E1DDB4200EAA28E /* UTMASIFImage.m */,
@@ -3870,7 +3879,7 @@
 				84E3A8FF293DBC290024A740 /* ArgumentParser */,
 			);
 			productName = utmctl;
-			productReference = 84E3A8F0293DB37E0024A740 /* utmctl */;
+			productReference = 84E3A8F0293DB37E0024A740 /* dartctl */;
 			productType = "com.apple.product-type.tool";
 		};
 		CE2D926824AD46670059923A /* iOS */ = {
@@ -3942,7 +3951,7 @@
 				CE231D512BE03617006D6DC3 /* SwiftCopyfile */,
 			);
 			productName = UTM;
-			productReference = CE2D951C24AD48BE0059923A /* UTM.app */;
+			productReference = CE2D951C24AD48BE0059923A /* DartBox.app */;
 			productType = "com.apple.product-type.application";
 		};
 		CE9A352C26533A51005077CF /* JailbreakInterposer */ = {
@@ -4630,6 +4639,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7F3C5B7B627BCBD145178232 /* DartCtlSessions.swift in Sources */,
 				84E3A8F3293DB37E0024A740 /* UTMCtl.swift in Sources */,
 				CEC794BD2949663C00121A9F /* UTMScripting.swift in Sources */,
 			);
@@ -4639,6 +4649,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9AD9E39E87B91DECCF71B88F /* DartBox.swift in Sources */,
 				7591FABAADBC2544E9F0F37B /* VMConfigQEMUCommandLineView.swift in Sources */,
 				7EFF134EA0581C7A4CBBBAF5 /* VMConfigQEMUArgumentsView.swift in Sources */,
 				84A57D0D30641D0000BA5139 /* UTMHelperProcess.swift in Sources */,
@@ -4828,9 +4839,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6539B9691BA2821269568E8E /* DartSandboxSettingsView.swift in Sources */,
+				46D208E0C8BCC32443E7D98C /* DartBox.swift in Sources */,
 				947DDF020475E2433DDC2A21 /* VMConfigQEMUCommandLineView.swift in Sources */,
 				A1C4F00230C1200000CA9501 /* CapsLockRemapper.swift in Sources */,
-				CEE06B272B2FC89400A811AE /* UTMServerView.swift in Sources */,
 				CEB63A7724F4654400CAF323 /* Main.swift in Sources */,
 				84E3A91B2946D2590024A740 /* UTMMenuBarExtraScene.swift in Sources */,
 				CEB63A7B24F469E300CAF323 /* UTMJailbreak.m in Sources */,
@@ -5065,6 +5077,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9EE6E3BBF4130E8FBC2E2B75 /* DartBox.swift in Sources */,
 				31D9CB9DD8370CF0CCCDE85C /* VMConfigQEMUCommandLineView.swift in Sources */,
 				B56B01FE103C463CC3F84753 /* VMConfigQEMUArgumentsView.swift in Sources */,
 				84A57D0E30641D0000BA5139 /* UTMHelperProcess.swift in Sources */,
@@ -5261,6 +5274,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C7BD7CBB49ABA688BDDEAE3 /* DartBox.swift in Sources */,
 				5324DE20FD9339463499B17C /* VMConfigQEMUCommandLineView.swift in Sources */,
 				E75442DAFC2ED7AF55CC87CA /* VMConfigQEMUArgumentsView.swift in Sources */,
 				CEF7F5972AEEDCC400E34952 /* VMDisplayMetalViewController+Pointer.h in Sources */,
@@ -5749,7 +5763,7 @@
 					"$(inherited)",
 					"@executable_path/../../../../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMULauncher";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMULauncher";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_LAUNCHER:default=)";
 				SKIP_INSTALL = YES;
@@ -5770,7 +5784,7 @@
 					"$(inherited)",
 					"@executable_path/../../../../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMULauncher";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMULauncher";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_LAUNCHER:default=)";
 				SKIP_INSTALL = YES;
@@ -5813,7 +5827,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
+				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
@@ -5850,7 +5864,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
+				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
@@ -5889,7 +5903,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-SE";
+				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-SE";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
@@ -5926,7 +5940,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-SE";
+				UTM_HOST_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-SE";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
@@ -5941,8 +5955,8 @@
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/utmctl/Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).utmctl";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).dartctl";
+				PRODUCT_NAME = dartctl;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -5961,8 +5975,8 @@
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/utmctl/Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).utmctl";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).dartctl";
+				PRODUCT_NAME = dartctl;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -5988,14 +6002,14 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WITH_JIT WITH_SERVER WITH_USB $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/UTM.app/Contents/MacOS/UTM";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DartBox.app/Contents/MacOS/DartBox";
 			};
 			name = Debug;
 		};
@@ -6023,7 +6037,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
@@ -6062,7 +6076,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
@@ -6100,8 +6114,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
-				PRODUCT_NAME = "$(PROJECT_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
+				PRODUCT_MODULE_NAME = UTM;
+				PRODUCT_NAME = DartBox;
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_MAC:default=)";
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WITH_JIT WITH_SERVER WITH_USB $(inherited)";
@@ -6135,8 +6150,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM";
-				PRODUCT_NAME = "$(PROJECT_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox";
+				PRODUCT_MODULE_NAME = UTM;
+				PRODUCT_NAME = DartBox;
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_MAC:default=)";
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WITH_JIT WITH_SERVER WITH_USB $(inherited)";
@@ -6337,7 +6353,7 @@
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				OTHER_LDFLAGS = "-Wl,-framework,IOKit";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).JailbreakInterposer";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).JailbreakInterposer";
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
@@ -6363,7 +6379,7 @@
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				OTHER_LDFLAGS = "-Wl,-framework,IOKit";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).JailbreakInterposer";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).JailbreakInterposer";
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
@@ -6382,7 +6398,7 @@
 					"$(inherited)",
 					"@executable_path/../../../../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMURenderServer";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMURenderServer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = macosx;
@@ -6402,7 +6418,7 @@
 					"$(inherited)",
 					"@executable_path/../../../../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMURenderServer";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMURenderServer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = macosx;
@@ -6434,7 +6450,7 @@
 					"@executable_path/Frameworks",
 				);
 				PLATFORM_SUFFIX = "-TCI";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-SE";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-SE";
 				PRODUCT_MODULE_NAME = UTM;
 				PRODUCT_NAME = "UTM SE";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_SE:default=)";
@@ -6474,7 +6490,7 @@
 					"@executable_path/Frameworks",
 				);
 				PLATFORM_SUFFIX = "-TCI";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-SE";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-SE";
 				PRODUCT_MODULE_NAME = UTM;
 				PRODUCT_NAME = "UTM SE";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_SE:default=)";
@@ -6502,7 +6518,7 @@
 					"$(LD_RUNPATH_SEARCH_PATHS_$(IS_MACCATALYST)_$(_BOOL_$(SKIP_INSTALL)))",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMUHelper";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMUHelper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_HELPER:default=)";
 				SKIP_INSTALL = YES;
@@ -6523,7 +6539,7 @@
 					"$(LD_RUNPATH_SEARCH_PATHS_$(IS_MACCATALYST)_$(_BOOL_$(SKIP_INSTALL)))",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).QEMUHelper";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).QEMUHelper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_HELPER:default=)";
 				SKIP_INSTALL = YES;
@@ -6551,7 +6567,7 @@
 					"@executable_path/Frameworks",
 				);
 				PLATFORM_SUFFIX = "-TCI";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-Remote";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-Remote";
 				PRODUCT_MODULE_NAME = UTM;
 				PRODUCT_NAME = "UTM Remote";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_REMOTE:default=)";
@@ -6587,7 +6603,7 @@
 					"@executable_path/Frameworks",
 				);
 				PLATFORM_SUFFIX = "-TCI";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM-Remote";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTM-Remote";
 				PRODUCT_MODULE_NAME = UTM;
 				PRODUCT_NAME = "UTM Remote";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_REMOTE:default=)";
@@ -6620,13 +6636,13 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WITH_JIT WITH_SERVER WITH_USB $(inherited)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/UTM.app/Contents/MacOS/UTM";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DartBox.app/Contents/MacOS/DartBox";
 			};
 			name = Release;
 		};
@@ -6649,7 +6665,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMTests-iOS";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMTests-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SDKROOT = iphoneos;
@@ -6681,7 +6697,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMTests-iOS";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMTests-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SDKROOT = iphoneos;
@@ -6700,7 +6716,7 @@
 				CODE_SIGN_STYLE = Manual;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
@@ -6717,7 +6733,7 @@
 				CODE_SIGN_STYLE = Manual;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
@@ -6737,7 +6753,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMUITests-iOS";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMUITests-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SDKROOT = iphoneos;
@@ -6759,7 +6775,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTMUITests-iOS";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).UTMUITests-iOS";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SDKROOT = iphoneos;

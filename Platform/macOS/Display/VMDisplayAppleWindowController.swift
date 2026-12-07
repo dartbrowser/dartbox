@@ -1,5 +1,6 @@
 //
 // Copyright © 2021 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -95,7 +96,10 @@ class VMDisplayAppleWindowController: VMDisplayWindowController {
         updateWindowFrame()
         super.enterLive()
         setControl([.drives, .usb, .resize, .keyboardShortcut], isEnabled: false)
-        if #available(macOS 13, *) {
+        if appleVM.sandboxPolicy?.blocksDirectorySharing ?? false {
+            // DartBox: the sandbox shares no host directory with the guest
+            setControl(.sharedFolder, isEnabled: false)
+        } else if #available(macOS 13, *) {
             setControl(.sharedFolder, isEnabled: true)
         } else {
             setControl(.sharedFolder, isEnabled: appleConfig.system.boot.operatingSystem == .linux)
@@ -103,7 +107,7 @@ class VMDisplayAppleWindowController: VMDisplayWindowController {
         if #available(macOS 15, *) {
             setControl(.drives, isEnabled: true)
         }
-        if #available(macOS 27, *), appleVM.hasUsbRedirection {
+        if #available(macOS 27, *), appleVM.hasUsbRedirection, !(appleVM.sandboxPolicy?.blocksUsbSharing ?? false) {
             setControl(.usb, isEnabled: true)
             if !isSecondary {
                 appleVM.usbPassthroughDelegate = self
@@ -537,7 +541,7 @@ extension VMDisplayAppleWindowController {
         if devices.isEmpty {
             // devices must be assigned to UTM by the user before they are visible
             let item = NSMenuItem()
-            item.title = NSLocalizedString("No USB devices assigned to UTM.", comment: "VMDisplayAppleWindowController")
+            item.title = NSLocalizedString("No USB devices assigned to DartBox.", comment: "VMDisplayAppleWindowController")
             item.isEnabled = false
             menu.addItem(item)
             let hint = NSMenuItem()

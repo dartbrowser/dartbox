@@ -3,8 +3,8 @@
     {
       "value" : {
         "linear-gradient" : [
-          "display-p3:0.34510,0.56078,0.93725,1.00000",
-          "display-p3:0.00392,0.00784,0.63922,1.00000"
+          "srgb:0.16471,0.16471,0.16471,1.00000",
+          "srgb:0.05490,0.05490,0.05490,1.00000"
         ]
       }
     },
@@ -23,84 +23,60 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.34510,0.56078,0.93725,1.00000",
-                  "display-p3:0.00392,0.00784,0.63922,1.00000"
-                ]
+                "solid" : "srgb:0.96863,0.96863,0.96863,1.00000"
               }
             }
           ],
-          "image-name" : "InnerCircle.svg",
-          "name" : "InnerCircle",
+          "image-name" : "Dart.svg",
+          "name" : "Dart",
           "opacity" : 1
         },
         {
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.34510,0.56078,0.93725,1.00000",
-                  "display-p3:0.00392,0.00784,0.63922,1.00000"
-                ]
+                "solid" : "srgb:0.96863,0.96863,0.96863,1.00000"
               }
             }
           ],
-          "image-name" : "Ring3.svg",
-          "name" : "Ring3",
+          "image-name" : "Edges.svg",
+          "name" : "Edges",
           "opacity" : 1
         },
         {
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.34510,0.56078,0.93725,1.00000",
-                  "display-p3:0.00392,0.00784,0.63922,1.00000"
-                ]
+                "solid" : "srgb:0.48627,0.51765,0.96078,1.00000"
               }
             }
           ],
-          "image-name" : "Ring2.svg",
-          "name" : "Ring2",
+          "image-name" : "Top.svg",
+          "name" : "Top",
           "opacity" : 1
         },
         {
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.34510,0.56078,0.93725,1.00000",
-                  "display-p3:0.00392,0.00784,0.63922,1.00000"
-                ]
+                "solid" : "srgb:0.22353,0.25882,0.76863,1.00000"
               }
             }
           ],
-          "image-name" : "Ring1.svg",
-          "name" : "Ring1",
+          "image-name" : "Left.svg",
+          "name" : "Left",
+          "opacity" : 1
+        },
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.14902,0.17255,0.52549,1.00000"
+              }
+            }
+          ],
+          "image-name" : "Right.svg",
+          "name" : "Right",
           "opacity" : 1
         }
       ],

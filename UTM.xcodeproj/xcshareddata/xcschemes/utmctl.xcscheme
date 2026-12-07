@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "84E3A8EF293DB37E0024A740"
-               BuildableName = "utmctl"
+               BuildableName = "dartctl"
                BlueprintName = "utmctl"
                ReferencedContainer = "container:UTM.xcodeproj">
             </BuildableReference>
@@ -46,7 +46,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "84E3A8EF293DB37E0024A740"
-            BuildableName = "utmctl"
+            BuildableName = "dartctl"
             BlueprintName = "utmctl"
             ReferencedContainer = "container:UTM.xcodeproj">
          </BuildableReference>
@@ -73,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "84E3A8EF293DB37E0024A740"
-            BuildableName = "utmctl"
+            BuildableName = "dartctl"
             BlueprintName = "utmctl"
             ReferencedContainer = "container:UTM.xcodeproj">
          </BuildableReference>

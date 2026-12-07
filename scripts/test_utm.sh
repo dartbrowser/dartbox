@@ -1,7 +1,8 @@
 #!/bin/sh
+# Modified by Dart Browser for DartBox: product names and bundle identifiers.
 # Run the UTMTests unit tests hosted by the macOS app.
 #
-# The host is built as com.utmapp.test.UTM with ad-hoc signing, so it has its
+# The host is built as com.dartbrowser.dartbox.test.DartBox with ad-hoc signing, so it has its
 # own sandbox container and defaults and never touches an installed UTM. A dSYM
 # is generated because XCTest symbolicates failures against the host, which
 # takes minutes without one. Any extra arguments go to xcodebuild, for example
@@ -84,7 +85,7 @@ sys.exit(1)' "$SIMULATOR") || { echo "no available iOS simulator named $SIMULATO
         *" -collect-test-diagnostics "*) ;;
         *) set -- -collect-test-diagnostics never "$@" ;;
     esac
-    set -- "$@" PRODUCT_BUNDLE_PREFIX=com.utmapp.test ARCHS="$ARCH" CODE_SIGNING_ALLOWED=NO
+    set -- "$@" PRODUCT_BUNDLE_PREFIX=com.dartbrowser.dartbox.test ARCHS="$ARCH" CODE_SIGNING_ALLOWED=NO
 elif [ -n "$VM_TIER" ]; then
     SCHEME=macOS
     DESTINATION="platform=macOS,arch=$ARCH"
@@ -95,7 +96,7 @@ else
     SCHEME=macOS
     DESTINATION="platform=macOS,arch=$ARCH"
     BUNDLE=UTMTests
-    set -- "$@" PRODUCT_BUNDLE_PREFIX=com.utmapp.test CODE_SIGN_IDENTITY_MAC=- DEVELOPER_ACCOUNT_VM_ACCESS=NO \
+    set -- "$@" PRODUCT_BUNDLE_PREFIX=com.dartbrowser.dartbox.test CODE_SIGN_IDENTITY_MAC=- DEVELOPER_ACCOUNT_VM_ACCESS=NO \
         PROVISIONING_PROFILE_SPECIFIER_MAC= PROVISIONING_PROFILE_SPECIFIER_HELPER= PROVISIONING_PROFILE_SPECIFIER_LAUNCHER=
 fi
 
@@ -128,7 +129,7 @@ xcodebuild build-for-testing \
     -project UTM.xcodeproj -scheme "$SCHEME" -destination "$DESTINATION" \
     -skipPackagePluginValidation -derivedDataPath "$DERIVED_DATA" \
     "$@" \
-    PRODUCT_BUNDLE_PREFIX=com.utmapp.test.vm "CODE_SIGN_IDENTITY_MAC=Apple Development" "DEVELOPMENT_TEAM=$TEAM" \
+    PRODUCT_BUNDLE_PREFIX=com.dartbrowser.dartbox.test.vm "CODE_SIGN_IDENTITY_MAC=Apple Development" "DEVELOPMENT_TEAM=$TEAM" \
     DEVELOPER_ACCOUNT_VM_ACCESS=NO PROVISIONING_PROFILE_SPECIFIER_MAC= PROVISIONING_PROFILE_SPECIFIER_HELPER= PROVISIONING_PROFILE_SPECIFIER_LAUNCHER= \
     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym
 
@@ -140,7 +141,7 @@ xcodebuild build-for-testing \
 # VM dies with "QEMU exited with code 5". So sign those two with their own
 # entitlements again, re-seal the bundles that contain them, and test without building.
 PRODUCTS="$DERIVED_DATA/Build/Products"
-APP="$PRODUCTS/Debug/UTM.app"
+APP="$PRODUCTS/Debug/DartBox.app"
 HELPER="$APP/Contents/XPCServices/QEMUHelper.xpc"
 SCRATCH=$(mktemp -d -t utm-vm-tests)
 trap 'rm -rf "$SCRATCH"' EXIT

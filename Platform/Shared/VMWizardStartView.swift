@@ -1,5 +1,6 @@
 //
 // Copyright © 2021 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -108,9 +109,9 @@ struct VMWizardStartView: View {
                 #if os(macOS)
                 .buttonStyle(.link)
                 #endif
-                Link(destination: URL(string: "https://mac.getutm.app/gallery/")!) {
+                Link(destination: DartBox.templatesURL) {
                     Label {
-                        Text("Download prebuilt from UTM Gallery…")
+                        Text("Build an AI agent template…")
                     } icon: {
                         Image(systemName: "arrow.down.doc")
                     }

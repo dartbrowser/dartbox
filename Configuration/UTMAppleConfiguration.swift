@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -248,10 +249,9 @@ extension UTMAppleConfiguration {
 @available(iOS, unavailable, message: "Apple Virtualization not available on iOS")
 @MainActor extension UTMAppleConfiguration {
     /// Point the firmware variable stores at copies so a disposable run cannot change the originals
-    @available(macOS 27, *)
     private func redirectFirmwareStorage(of vzconfig: VZVirtualMachineConfiguration, to directoryURL: URL) throws {
         let fileManager = FileManager.default
-        if let efi = vzconfig.bootLoader as? VZEFIBootLoader, let variableStore = efi.variableStore {
+        if #available(macOS 13, *), let efi = vzconfig.bootLoader as? VZEFIBootLoader, let variableStore = efi.variableStore {
             let copyURL = directoryURL.appendingPathComponent(variableStore.url.lastPathComponent)
             try fileManager.copyItem(at: variableStore.url, to: copyURL)
             efi.variableStore = VZEFIVariableStore(url: copyURL)
@@ -260,25 +260,42 @@ extension UTMAppleConfiguration {
         if let platform = vzconfig.platform as? VZMacPlatformConfiguration, let auxiliaryStorage = platform.auxiliaryStorage {
             let copyURL = directoryURL.appendingPathComponent(auxiliaryStorage.url.lastPathComponent)
             try fileManager.copyItem(at: auxiliaryStorage.url, to: copyURL)
-            platform.auxiliaryStorage = VZMacAuxiliaryStorage(url: copyURL)
+            platform.auxiliaryStorage = VZMacAuxiliaryStorage(contentsOf: copyURL)
         }
         #endif
     }
 
-    /// - Parameter disposableOverlayDirectoryURL: If set, guest writes go to ephemeral layers in this directory and nothing in the package is modified (macOS 27+)
-    func appleVZConfiguration(forValidation: Bool = false, disposableOverlayDirectoryURL: URL? = nil) throws -> VZVirtualMachineConfiguration {
+    /// - Parameters:
+    ///   - disposableOverlayDirectoryURL: If set, guest writes go to ephemeral layers in this directory (macOS 27+), or to APFS clones of the disks in it (older versions), and nothing in the package is modified
+    ///   - sandboxPolicy: DartBox sandbox policy of the run, if any
+    func appleVZConfiguration(forValidation: Bool = false, disposableOverlayDirectoryURL: URL? = nil, sandboxPolicy: DartSandboxPolicy? = nil) throws -> VZVirtualMachineConfiguration {
+        // DartBox: refuse settings that would break the sandbox
+        if !forValidation, let sandboxPolicy = sandboxPolicy {
+            try sandboxPolicy.validate(self)
+        }
         let vzconfig = VZVirtualMachineConfiguration()
         try system.fillVZConfiguration(vzconfig)
-        if #available(macOS 27, *), let disposableOverlayDirectoryURL = disposableOverlayDirectoryURL {
+        if let disposableOverlayDirectoryURL = disposableOverlayDirectoryURL {
             try redirectFirmwareStorage(of: vzconfig, to: disposableOverlayDirectoryURL)
         }
-        if !sharedDirectories.isEmpty {
+        // DartBox: without the ephemeral overlays of macOS 27, a disposable run uses APFS clones of the disks
+        let disposableCloneDirectoryURL: URL?
+        if #available(macOS 27, *) {
+            disposableCloneDirectoryURL = nil
+        } else {
+            disposableCloneDirectoryURL = disposableOverlayDirectoryURL
+        }
+        if !sharedDirectories.isEmpty && !(sandboxPolicy?.blocksDirectorySharing ?? false) {
             let fsConfig = VZVirtioFileSystemDeviceConfiguration(tag: shareDirectoryTag)
             fsConfig.share = UTMAppleConfigurationSharedDirectory.makeDirectoryShare(from: sharedDirectories)
             vzconfig.directorySharingDevices.append(fsConfig)
         }
         if !forValidation {
             vzconfig.storageDevices = try drives.compactMap { drive in
+                var drive = drive
+                if let disposableCloneDirectoryURL = disposableCloneDirectoryURL {
+                    drive = try drive.disposableClone(in: disposableCloneDirectoryURL)
+                }
                 guard let attachment = try drive.vzDiskImage(useFsWorkAround: system.boot.operatingSystem == .linux, disposableOverlayDirectoryURL: disposableOverlayDirectoryURL) else {
                     return nil
                 }
@@ -299,9 +316,17 @@ extension UTMAppleConfiguration {
                 }
             }
         }
-        vzconfig.networkDevices.append(contentsOf: try networks.compactMap({ try $0.vzNetworking(forValidation: forValidation) }))
+        // DartBox: an offline sandbox has no network devices at all
+        if !(sandboxPolicy?.blocksAllNetworking ?? false) {
+            vzconfig.networkDevices.append(contentsOf: try networks.compactMap({ try $0.vzNetworking(forValidation: forValidation) }))
+        }
         vzconfig.serialPorts.append(contentsOf: serials.compactMap({ $0.vzSerial() }))
         // add remaining devices
+        var virtualization = self.virtualization
+        if sandboxPolicy?.blocksClipboardSharing ?? false {
+            // DartBox: no clipboard sharing with a sandboxed guest
+            virtualization.hasClipboardSharing = false
+        }
         try virtualization.fillVZConfiguration(vzconfig, isMacOSGuest: system.boot.operatingSystem == .macOS)
         #if arch(arm64)
         if system.boot.operatingSystem == .macOS {

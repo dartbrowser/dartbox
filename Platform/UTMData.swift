@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -526,7 +527,8 @@ enum AlertItem: Identifiable {
     @discardableResult func clone(vm: VMData) async throws -> VMData {
         let newName: String = newDefaultVMName(base: vm.detailsTitleLabel)
         let newPath = ConcreteVirtualMachine.virtualMachinePath(for: newName, in: documentsURL)
-        let isRegenerateMACOnClone = UserDefaults.standard.bool(forKey: "IsRegenerateMACOnClone")
+        // DartBox: on by default, so that disposable sessions cloned from one template can run side by side
+        let isRegenerateMACOnClone = UserDefaults.standard.object(forKey: "IsRegenerateMACOnClone") as? Bool ?? true
 
         try await copyItemWithCopyfile(at: vm.pathUrl, to: newPath)
         guard let newVM = try? VMData(url: newPath) else {
@@ -1268,7 +1270,7 @@ extension UTMDataError: LocalizedError {
         case .shortcutCreationFailed:
             return NSLocalizedString("Unable to add a shortcut to the new location.", comment: "UTMData")
         case .importFailed:
-            return NSLocalizedString("Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM.", comment: "UTMData")
+            return NSLocalizedString("Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox.", comment: "UTMData")
         case .importParseFailed:
             return NSLocalizedString("Failed to parse imported VM.", comment: "UTMData")
         case .altServerNotFound:

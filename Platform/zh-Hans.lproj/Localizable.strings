@@ -91,7 +91,7 @@ VMDisplayQemuTerminalWindowController */
 "A valid kernel image must be specified." = "必须指定有效的内核映像。";
 
 /* UTMScriptingAppDelegate */
-"A valid UTM file must be specified." = "必须指定有效的 UTM 文件。";
+"A valid virtual machine (.utm) must be specified." = "必须指定有效的 DartBox 文件。";
 
 /* No comment provided by engineer. */
 "Add" = "添加";
@@ -260,7 +260,7 @@ VMQemuDisplayMetalWindowController */
 "Cannot find VM with ID: %@" = "无法通过 ID 找到虚拟机：%@";
 
 /* UTMData */
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "无法导入此虚拟机。此虚拟机可能配置无效，或是在较新版本的 UTM 中、与此版本的 UTM 不兼容的平台上创建。";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "无法导入此虚拟机。此虚拟机可能配置无效，或是在较新版本的 DartBox 中、与此版本的 DartBox 不兼容的平台上创建。";
 
 /* UTMRemoteServer */
 "Cannot reserve port %d for external access from NAT. Make sure no other device on the network has reserved it." = "无法保留端口 %d 用于通过 NAT 的外部访问。确保网络上没有其他设备保留该端口。";
@@ -878,7 +878,7 @@ UTMQemuConstants */
 "Italic, Bold" = "斜体，粗体";
 
 /* No comment provided by engineer. */
-"Keep UTM running after last window is closed and all VMs are shut down" = "在关闭最后一个窗口和所有虚拟机关机后继续运行 UTM";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "在关闭最后一个窗口和所有虚拟机关机后继续运行 DartBox";
 
 /* No comment provided by engineer. */
 "KosmicKrisp" = "KosmicKrisp";
@@ -1046,7 +1046,7 @@ UTMQemuConstants */
 "No Snapshots" = "无快照";
 
 /* VMDisplayAppleWindowController */
-"No USB devices assigned to UTM." = "没有分配给 UTM 的 USB 设备。";
+"No USB devices assigned to DartBox." = "没有分配给 DartBox 的 USB 设备。";
 
 /* VMQemuDisplayMetalWindowController */
 "No USB devices detected." = "未检测到 USB 设备。";
@@ -1078,7 +1078,7 @@ UTMVirtualMachine */
 "Not running" = "未运行";
 
 /* No comment provided by engineer. */
-"Note: No DHCP will be provided by UTM" = "注意：UTM 不提供 DHCP";
+"Note: No DHCP will be provided by DartBox" = "注意：DartBox 不提供 DHCP";
 
 /* No comment provided by engineer. */
 "Notes" = "备注";
@@ -1249,7 +1249,7 @@ VMQemuDisplayMetalWindowController */
 "Quit" = "退出";
 
 /* VMQemuDisplayMetalWindowController */
-"Quitting UTM will kill all running VMs." = "退出 UTM 将终止所有正在运行的虚拟机。";
+"Quitting DartBox will kill all running VMs." = "退出 DartBox 将终止所有正在运行的虚拟机。";
 
 /* UTMAppleDiskImage */
 "RAW" = "RAW";
@@ -1373,7 +1373,7 @@ VMDisplayWindowController */
 "Select where to save debug log:" = "选择保存调试日志的位置：";
 
 /* SavePanel */
-"Select where to save UTM Virtual Machine:" = "选择保存 UTM 虚拟机的位置：";
+"Select where to save the virtual machine:" = "选择保存 DartBox 虚拟机的位置：";
 
 /* VMDisplayWindowController */
 "Send Key" = "发送按键";
@@ -1628,7 +1628,7 @@ VMSnapshotsView */
 "The recovery IPSW cannot be read. Please select a new IPSW in Boot settings." = "无法读取 IPSW 恢复映像。请在启动设置中选择一个新的 IPSW。";
 
 /* No comment provided by engineer. */
-"The selected architecture is unsupported in this version of UTM." = "此版本的 UTM 不支持所选架构。";
+"The selected architecture is unsupported in this version of DartBox." = "此版本的 DartBox 不支持所选架构。";
 
 /* VMWizardState */
 "The selected boot image contains the word '%@' but the guest architecture is '%@'. Please ensure you have selected an image that is compatible with '%@'." = "所选的启动映像名称包含“%@”，但客户机的架构是“%@”。请确保你选择了与“%@”兼容的映像。";
@@ -1688,7 +1688,7 @@ VMSnapshotsView */
 "The virtual machine must be stopped for this snapshot operation." = "此快照操作必须停止虚拟机。";
 
 /* Error shown when importing a ZIP file from web that doesn't contain a UTM Virtual Machine. */
-"There is no UTM file in the downloaded ZIP archive." = "下载的 ZIP 归档中无 UTM 文件。";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "下载的 ZIP 归档中无 DartBox 文件。";
 
 /* No comment provided by engineer. */
 "This audio card is not supported." = "此声卡不受支持。";
@@ -1700,13 +1700,13 @@ VMSnapshotsView */
 "This build does not emulation." = "此版本不支持模拟。";
 
 /* UTMQemuVirtualMachine */
-"This build of UTM does not support emulating the architecture of this VM." = "此 UTM 版本不支持模拟此虚拟机的架构。";
+"This build of DartBox does not support emulating the architecture of this VM." = "此 DartBox 版本不支持模拟此虚拟机的架构。";
 
 /* VMConfigSystemView */
 "This change will reset all settings" = "此更改将重置所有设置";
 
 /* UTMConfiguration */
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "此配置是用较新版本的 UTM 保存的，并且与此版本不兼容。";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "此配置是用较新版本的 DartBox 保存的，并且与此版本不兼容。";
 
 /* UTMConfiguration */
 "This configuration is too old and is not supported." = "此配置过旧，无法支持。";
@@ -1853,7 +1853,7 @@ VMSnapshotsView */
 "USB Sharing" = "USB 共享";
 
 /* No comment provided by engineer. */
-"USB sharing not supported in this build of UTM." = "此版本的 UTM 不支持 USB 共享。";
+"USB sharing is not available in DartBox." = "此版本的 DartBox 不支持 USB 共享。";
 
 /* No comment provided by engineer. */
 "Use Apple Sparse Image Format" = "使用 Apple Sparse 映像格式";
@@ -1869,7 +1869,7 @@ VMSnapshotsView */
 
 /* UTMScriptingAppDelegate
 UTMScriptingUSBDeviceImpl */
-"UTM is not ready to accept commands." = "UTM 尚未准备好接受命令。";
+"DartBox is not ready to accept commands." = "DartBox 尚未准备好接受命令。";
 
 /* UTMQemuConstants */
 "VirtFS" = "VirtFS";
@@ -1902,7 +1902,7 @@ VMMetalView */
 "week" = "周";
 
 /* No comment provided by engineer. */
-"Welcome to UTM" = "欢迎使用 UTM";
+"Welcome to DartBox" = "欢迎使用 DartBox";
 
 /* No comment provided by engineer. */
 "What's New" = "新版特性";
@@ -2576,7 +2576,7 @@ VMWizardOSMacView */
 "Open VM Settings" = "打开虚拟机设置";
 
 /* No comment provided by engineer. */
-"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. See UTM support pages for more details." = "(可选) 选择一个可在虚拟机内访问的目录。请注意，客户机操作系统对共享目录的支持各不相同，可能需要安装额外的客户机驱动程序。有关详细信息，请参阅 UTM 支持页面。";
+"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. Sandbox Mode blocks shared directories unless you allow them in Settings." = "(可选) 选择一个可在虚拟机内访问的目录。请注意，客户机操作系统对共享目录的支持各不相同，可能需要安装额外的客户机驱动程序。有关详细信息，请参阅 DartBox 支持页面。";
 
 /* No comment provided by engineer. */
 "Options here only apply on next boot and are not saved." = "此处的选项只在下次启动时生效，不会存储。";
@@ -2651,7 +2651,7 @@ VMWizardOSMacView */
 "Require Password" = "需要密码";
 
 /* No comment provided by engineer. */
-"Requires restarting UTM to take affect." = "需要重新打开 UTM 以生效。";
+"Requires restarting DartBox to take effect." = "需要重新打开 DartBox 以生效。";
 
 /* No comment provided by engineer. */
 "Requires SPICE guest agent tools to be installed." = "需要安装 SPICE 客户机代理工具。";
@@ -2786,10 +2786,10 @@ VMWizardOSMacView */
 "Show the main window." = "显示主窗口。";
 
 /* No comment provided by engineer. */
-"Show UTM" = "显示 UTM";
+"Show DartBox" = "显示 DartBox";
 
 /* No comment provided by engineer. */
-"Show UTM preferences" = "显示 UTM 偏好设置";
+"Show DartBox settings" = "显示 DartBox 偏好设置";
 
 /* No comment provided by engineer. */
 "Skip Boot Image" = "跳过启动映像";
@@ -2837,7 +2837,7 @@ VMWizardOSMacView */
 "Target" = "目标";
 
 /* No comment provided by engineer. */
-"Terminate UTM and stop all running VMs." = "终止 UTM 并停止所有正在运行的虚拟机。";
+"Terminate DartBox and stop all running VMs." = "终止 DartBox 并停止所有正在运行的虚拟机。";
 
 /* No comment provided by engineer. */
 "Test" = "测试";
@@ -2894,7 +2894,7 @@ VMWizardOSMacView */
 "This virtual machine cannot be found at: %@" = "虚拟机无法通过此路径找到：%@";
 
 /* No comment provided by engineer. */
-"This virtual machine must be re-added to UTM by opening it with Finder. You can find it at the path: %@" = "必须使用访达打开此虚拟机，将其重新添加到 UTM 中。你可以通过此路径找到：%@";
+"This virtual machine must be re-added to DartBox by opening it with Finder. You can find it at the path: %@" = "必须使用访达打开此虚拟机，将其重新添加到 DartBox 中。你可以通过此路径找到：%@";
 
 /* No comment provided by engineer. */
 "This virtual machine uses custom QEMU arguments which is potentially dangerous and can cause damage to your machine. You should only run this virtual machine if you trust it." = "此虚拟机使用了自定义的 QEMU 参数，这可能存在风险，并可能对你的机器造成损害。仅在你信任该虚拟机时，才应该运行它。";
@@ -2958,7 +2958,7 @@ VMWizardOSMacView */
 "Use Virtualization" = "使用虚拟化";
 
 /* No comment provided by engineer. */
-"UTM Library" = "UTM 资源库";
+"DartBox Library" = "DartBox 资源库";
 
 /* No comment provided by engineer. */
 "UTM Server" = "UTM 服务器";
@@ -2970,10 +2970,10 @@ VMWizardOSMacView */
 "VGA Device RAM (MB)" = "VGA 设备内存 (MB)";
 
 /* No comment provided by engineer. */
-"Virtual machines using this mode in the same UTM app can connect to each other and access the internet through your Mac." = "在同一 UTM App 中使用此模式的虚拟机可以相互连接，并通过你的 Mac 访问互联网。";
+"Virtual machines using this mode in DartBox can connect to each other and access the internet through your Mac." = "在同一 DartBox App 中使用此模式的虚拟机可以相互连接，并通过你的 Mac 访问互联网。";
 
 /* No comment provided by engineer. */
-"Virtual machines using this mode in the same UTM app can connect to each other and your Mac. This network does not provide internet access." = "在同一 UTM App 中使用此模式的虚拟机可以相互连接，并连接到你的 Mac。此网络不提供互联网访问。";
+"Virtual machines using this mode in DartBox can connect to each other and your Mac. This network does not provide internet access." = "在同一 DartBox App 中使用此模式的虚拟机可以相互连接，并连接到你的 Mac。此网络不提供互联网访问。";
 
 
 /* No comment provided by engineer. */
@@ -3004,7 +3004,7 @@ VMWizardOSMacView */
 "Windows Install Guide" = "Windows 安装指南";
 
 /* No comment provided by engineer. */
-"You can configure additional host networks in UTM Settings." = "你可以在 UTM 设置中配置其他主机网络。";
+"You can configure additional host networks in DartBox Settings." = "你可以在 DartBox 设置中配置其他主机网络。";
 
 /* No comment provided by engineer. */
 "You can use this if your boot options are corrupted or if you wish to re-enroll in the default keys for secure boot." = "若你的启动选项已损坏，或者希望重新注册安全启动的默认密钥，可以使用此功能。";

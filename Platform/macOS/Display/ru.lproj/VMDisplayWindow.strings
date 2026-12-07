@@ -41,8 +41,8 @@
 /* Class = "NSSegmentedCell"; Pwr-Ct-cel.ibShadowedToolTips[2] = "Restarts the VM"; ObjectID = "Pwr-Ct-cel"; */
 "Pwr-Ct-cel.ibShadowedToolTips[2]" = "Перезапускает ВМ";
 
-/* Class = "NSWindow"; title = "UTM"; ObjectID = "QvC-M9-y7g"; */
-"QvC-M9-y7g.title" = "UTM";
+/* Class = "NSWindow"; title = "DartBox"; ObjectID = "QvC-M9-y7g"; */
+"QvC-M9-y7g.title" = "DartBox";
 
 /* Class = "NSToolbarItem"; label = "Resize Console"; ObjectID = "Ulf-oT-4cP"; */
 "Ulf-oT-4cP.label" = "Изменить размер консоли";

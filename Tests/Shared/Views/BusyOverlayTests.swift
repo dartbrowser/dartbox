@@ -1,5 +1,6 @@
 //
 // Copyright © 2026 Turing Software, LLC. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -26,7 +27,7 @@ final class BusyOverlayTests: XCTestCase {
 
     override func setUp() {
         // UTMData reads and writes the VM list in UserDefaults; under the test host that is
-        // the com.utmapp.test.UTM container, never the installed app's.
+        // the com.dartbrowser.dartbox.test.DartBox container, never the installed app's.
         data = UTMData()
     }
 

@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -206,11 +207,9 @@ extension UTMQemuConfigurationNetwork {
                 return nil
             }
         }
-        #if os(macOS)
-        mode = .shared
-        #else
+        // DartBox: QEMU guests use the emulated VLAN, which needs no vmnet entitlement and keeps
+        // the guest off every network of the host while still giving it NAT access to the internet
         mode = .emulated
-        #endif
     }
 }
 

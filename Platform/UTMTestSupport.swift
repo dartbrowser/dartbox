@@ -1,5 +1,6 @@
 //
 // Copyright © 2026 Turing Software, LLC. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,8 +23,8 @@ import Foundation
 /// Only a test build honours them: its bundle identifier carries the test prefix, so the
 /// container it resets is its own. Every other bundle identifier ignores them.
 enum UTMTestSupport {
-    /// The bundle identifier prefix of a test build (`PRODUCT_BUNDLE_PREFIX=com.utmapp.test`).
-    static let testBundlePrefix = "com.utmapp.test."
+    /// The bundle identifier prefix of a test build (`PRODUCT_BUNDLE_PREFIX=com.dartbrowser.dartbox.test`).
+    static let testBundlePrefix = "com.dartbrowser.dartbox.test."
 
     /// Suppresses what a user would otherwise be shown on launch: the release notes sheet,
     /// the server, and VM screenshots.

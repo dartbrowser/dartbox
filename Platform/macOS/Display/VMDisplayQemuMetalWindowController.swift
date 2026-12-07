@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -135,7 +136,7 @@ class VMDisplayQemuMetalWindowController: VMDisplayQemuWindowController {
     override func enterLive() {
         metalView.isHidden = false
         screenshotView.isHidden = true
-        if vmQemuConfig!.sharing.hasClipboardSharing {
+        if vmQemuConfig!.isClipboardSharingActive {
             UTMPasteboard.general.requestPollingMode(forHashable: self) // start clipboard polling
         }
         // monitor Cmd+Q and Cmd+W and capture them if needed
@@ -202,7 +203,7 @@ class VMDisplayQemuMetalWindowController: VMDisplayQemuWindowController {
     }
 
     private func stopAllCapture() {
-        if vmQemuConfig!.sharing.hasClipboardSharing {
+        if vmQemuConfig!.isClipboardSharingActive {
             UTMPasteboard.general.releasePollingMode(forHashable: self) // stop clipboard polling
         }
         if let localEventMonitor = self.localEventMonitor {

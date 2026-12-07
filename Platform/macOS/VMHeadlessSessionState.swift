@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -98,7 +99,7 @@ extension VMHeadlessSessionState {
         var preventIdleSleepAssertion: IOPMAssertionID = .zero
         let success = IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleSystemSleep as CFString,
                                                   IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                                  "UTM Virtual Machine Background" as CFString,
+                                                  "DartBox Virtual Machine Background" as CFString,
                                                   &preventIdleSleepAssertion)
         if success == kIOReturnSuccess {
             self.preventIdleSleepAssertion = preventIdleSleepAssertion

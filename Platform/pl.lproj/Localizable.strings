@@ -17,7 +17,7 @@
 
 /* UTMConfiguration.swift */
 "This configuration is too old and is not supported." = "Ta konfiguracja jest przestarzała i niewspierana";
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "Ta konfiguracja została zapisana w nowszej wersji UTM i nie jest kompatybilna z tą wersją programu.";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "Ta konfiguracja została zapisana w nowszej wersji DartBox i nie jest kompatybilna z tą wersją programu.";
 "An invalid value of '%@' is used in the configuration file." = "Nieprawidłowa wartość '%@' została użyta w pliku konfiguracyjnym";
 "The backend for this configuration is not supported." = "Funkcja (Backend) dla tej konfiguracji jest nie wspierana.";
 "The drive '%@' already exists and cannot be created." = "Dysk '%@' już istnieje i nie może zostać utworzony.";
@@ -127,7 +127,7 @@
 "Suspend is not supported when GPU acceleration is enabled." = "Wstrzymywanie nie jest wspierane, gdy akceleracja grafiki jest włączona.";
 "Suspend is not supported when an emulated NVMe device is active." = "Wstrzymywanie nie jest wspierane, gdy emulowane urządzenie NVMe jest aktywne.";
 "Failed to access data from shortcut." = "Nie udało się uzyskać dostępu do danych ze skrótu.";
-"This build of UTM does not support emulating the architecture of this VM." = "Ta wersja UTM nie wspiera emulacji danej architektury wybranej maszyny wirtualnej.";
+"This build of DartBox does not support emulating the architecture of this VM." = "Ta wersja DartBox nie wspiera emulacji danej architektury wybranej maszyny wirtualnej.";
 "Failed to access drive image path." = "Nie udało się uzyskać dostępu do ścieżki obrazu dysku.";
 "Failed to access shared directory." = "Nie udało się uzyskać dostępu do współdzielonego katalogu.";
 "The virtual machine is in an invalid state." = "Ta maszyna wirtualna jest w nieprawidłowym stanie.";
@@ -311,11 +311,11 @@
 "To capture input or to release the capture, press Command and Option at the same time." = "Aby przechwycić klawiaturę lub uwolnić ją, naciśnij ⌘ i ⌥  w tym samym czasie.";
 
 /* AppDelegate.swift */
-"Quitting UTM will kill all running VMs." = "Wyjście z UTM zatrzyma wszystkie uruchomione maszyny.";
+"Quitting DartBox will kill all running VMs." = "Wyjście z DartBox zatrzyma wszystkie uruchomione maszyny.";
 
 /* SettingsView.swift */
 "Application" = "Aplikacja";
-"Keep UTM running after last window is closed and all VMs are shut down" = "Zostaw UTM uruchomione nawet jeśli ostatnie okno jest zamknięte i wszystkie maszyny wirtualne są wyłączone.";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "Zostaw DartBox uruchomione nawet jeśli ostatnie okno jest zamknięte i wszystkie maszyny wirtualne są wyłączone.";
 "Show dock icon" = "Pokazuj ikonę w docku";
 "Show menu bar icon" = "Pokazuj ikonę na pasku menu";
 "Prevent system from sleeping when any VM is running" = "Zapobiegaj usypianiu systemu gdy jakakolwiek maszyna wirtualna jest uruchomiona";
@@ -372,13 +372,13 @@
 "UTM Server" = "Serwer UTM";
 
 /* UTMMenuBarExtraScene.swift */
-"Show UTM" = "Pokazuj UTM";
+"Show DartBox" = "Pokazuj DartBox";
 "Show the main window." = "Pokazuj główne okno";
 "Hide dock icon on next launch" = "Ukryj ikonę w Docku przy następnym uruchomieniu";
-"Requires restarting UTM to take affect." = "Wymaga ponownego uruchomienia UTM, aby zastosować zmiany.";
+"Requires restarting DartBox to take effect." = "Wymaga ponownego uruchomienia DartBox, aby zastosować zmiany.";
 "No virtual machines found." = "Nie znaleziono wirtualnych maszyn.";
 "Quit" = "Wyjdź";
-"Terminate UTM and stop all running VMs." = "Zakończ UTM i zatrzymaj uruchomione wirtualne maszyny.";
+"Terminate DartBox and stop all running VMs." = "Zakończ DartBox i zatrzymaj uruchomione wirtualne maszyny.";
 "Start" = "Uruchom";
 "Stop" = "Zatrzymaj";
 "Suspend" = "Wstrzymaj";
@@ -534,7 +534,7 @@
 
 /* SavePanel.swift */
 "Select where to save debug log:" = "Wybierz, gdzie zapisać plik dziennika zdzarzeń do debugowania:";
-"Select where to save UTM Virtual Machine:" = "Wybierz, gdzie zapisać wirtualną maszynę UTM:";
+"Select where to save the virtual machine:" = "Wybierz, gdzie zapisać wirtualną maszynę DartBox:";
 "Select where to export QEMU command:" = "Wybierz, gdzie wyeksportować komendę QEMU:";
 
 /* Platform/visionOS */
@@ -645,7 +645,7 @@
 "If enabled, the default input devices will be emulated on the USB bus." = "Jeśli włączone, domyślne urządzenia wejścia będą emulowane na magistrali USB.";
 "USB Support" = "Wsparcie USB";
 "USB Sharing" = "Współdzielenie USB";
-"USB sharing not supported in this build of UTM." = "Współdzielenie USB nie jest wspieranę przez tą wersję UTM.";
+"USB sharing is not available in DartBox." = "Współdzielenie USB nie jest wspieranę przez tą wersję DartBox.";
 "Share USB devices from host" = "Udostępnij urządzenia USB hosta";
 "Maximum Shared USB Devices" = "Maksymalna ilość współdzielonych urządzeń USB";
 "Additional Settings" = "Dodatkowe ustawienia";
@@ -729,7 +729,7 @@
 "This change will reset all settings" = "Ta zmiania zresetuje wszystkie ustawienia.";
 "Are you sure you want to reset this VM? Any unsaved changes will be lost." = "Jesteś pewien że chcesz zresetować tą wirtualną maszynę? Wszelkie niezapisane dane zostaną utracone.";
 "Architecture" = "Architektura";
-"The selected architecture is unsupported in this version of UTM." = "Wybrana architektura jest niewspierana przez tą wersję UTM.";
+"The selected architecture is unsupported in this version of DartBox." = "Wybrana architektura jest niewspierana przez tą wersję DartBox.";
 "Hide Unused…" = "Ukryj nieużywane...";
 "Show All…" = "Pokaż wszystko...";
 "Stop" = "Zatrzymaj";
@@ -785,7 +785,7 @@
 "Create a new VM" = "Utwórz nową maszynę wirtualną";
 
 /* VMPlaceholderView.swift */
-"Welcome to UTM" = "Witaj w UTM!";
+"Welcome to DartBox" = "Witaj w DartBox!";
 "Create a New Virtual Machine" = "Stwórz nową wirtualną maszynę";
 "Browse UTM Gallery" = "Przeglądaj galerię UTM";
 "User Guide" = "Poradnik użytkownika";
@@ -813,7 +813,7 @@
 "Run selected VM" = "Uruchom wybraną wirtualną maszynę";
 "Edit selected VM" = "Edytuj wybraną wirtualną maszynę";
 "Preferences" = "Preferencje";
-"Show UTM preferences" = "Pokaż preferencje UTM";
+"Show DartBox settings" = "Pokaż preferencje DartBox";
 
 /* VMWizardDrivesView.swift */
 "Storage" = "Pamięć masowa";
@@ -876,7 +876,7 @@
 "Shared Directory Path" = "Ścieżka współdzielonego katalogu";
 "Directory" = "Katalog";
 "Share is read only" = "Wspódzielony katalog jest tylko do odczytu";
-"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. See UTM support pages for more details." = "Opcjonalnie, wybierz katalog, aby był on dostępny z poziomu wirtualnej maszyny. Pamiętaj, że wsparcie dla współdzielonych katalogów zależy od systemu operacyjnego gościa i może wymagać instalacji dodatkowych sterowników. Zobacz strony wsparcia UTM po więcej szczegółów.";
+"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. Sandbox Mode blocks shared directories unless you allow them in Settings." = "Opcjonalnie, wybierz katalog, aby był on dostępny z poziomu wirtualnej maszyny. Pamiętaj, że wsparcie dla współdzielonych katalogów zależy od systemu operacyjnego gościa i może wymagać instalacji dodatkowych sterowników. Zobacz strony wsparcia DartBox po więcej szczegółów.";
 
 /* VMWizardStartView.swift */
 "Start" = "Uruchom";
@@ -928,7 +928,7 @@
 "Cancel download" = "Anuluj pobieranie";
 
 /* UTMUnavailableVMView.swift */
-"This virtual machine must be re-added to UTM by opening it with Finder. You can find it at the path: %@" = "Ta maszyna wirtualna musi być dodana ponownie do UTM przez otwarcie jej za pomocą Findera. Możesz ją znaleźć w tej ścieżce: %@";
+"This virtual machine must be re-added to DartBox by opening it with Finder. You can find it at the path: %@" = "Ta maszyna wirtualna musi być dodana ponownie do DartBox przez otwarcie jej za pomocą Findera. Możesz ją znaleźć w tej ścieżce: %@";
 "This virtual machine cannot be found at: %@" = "Ta wirtualna maszyna nie została znaleziona w: %@";
 
 /* Platform */
@@ -937,7 +937,7 @@
 "An existing virtual machine already exists with this name." = "Istnieje już wirtualna maszyna z tą nazwą.";
 "Failed to clone VM." = "Nie udało się zamknąć wirtualnej maszyny.";
 "Unable to add a shortcut to the new location." = "Nie udało się dodać skrótu do nowej lokalizacji.";
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "Nie udało się zaimportować tej maszyny wirtualnej. Konfiguracja może nie być prawidłowa albo została utworzona w nowszej wersji UTM lub na platformie która nie jest kompatybilna z tą wersją UTM.";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "Nie udało się zaimportować tej maszyny wirtualnej. Konfiguracja może nie być prawidłowa albo została utworzona w nowszej wersji DartBox lub na platformie która nie jest kompatybilna z tą wersją DartBox.";
 "Failed to parse imported VM." = "Nie udało się parsować zaimportowanej wirtualnej maszyny.";
 "Failed to parse download URL." = "Nie udało się parsować adresu URL pobierania.";
 "Cannot find AltServer for JIT enable. You cannot run VMs until JIT is enabled." = "Nie udało się znaleźć AltServer dla aktywacji JIT. Uruchomienie wirtualnej maszyny będzie niemożliwe dopóki JIT nie będzie aktywowany.";
@@ -951,7 +951,7 @@
 "AltJIT error: (error.localizedDescription)" = "Błąd AltJIT ：(error.localizedDescription)";
 
 /* UTMDownloadVMTask.swift */
-"There is no UTM file in the downloaded ZIP archive." = "Pobrane archiwum ZIP nie zawiera żadnego pliku UTM.";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "Pobrane archiwum ZIP nie zawiera żadnego pliku DartBox.";
 "Failed to parse the downloaded VM." = "Nie udało się parsować pobranej wirtualnej maszyny.";
 
 /* UTMDownloadSupportToolsTask.swift */
@@ -1018,7 +1018,7 @@
 /* Scripting */
 
 /* UTMScriptingUSBDeviceImpl.swift */
-"UTM is not ready to accept commands." = "UTM nie jest gotowy, aby przymować komendy.";
+"DartBox is not ready to accept commands." = "DartBox nie jest gotowy, aby przymować komendy.";
 "The device cannot be found." = "Urządzenie nie może zostać odnalezione.";
 "The device is not currently connected." = "Urządzenie jest obecnie nie podłączone.";
 
@@ -1073,7 +1073,7 @@
 /* UTMQemuVirtualMachine.m */
 "QEMU exited from an error: %@" = "QEMU zakończył z błędem: %@";
 "Failed to access data from shortcut." = "Nie udało się uzyskać dostępu do danych ze skrótu.";
-"This build of UTM does not support emulating the architecture of this VM." = "Ta wersja UTM nie wspiera emulacji architektury tej wirtualnej maszyny.";
+"This build of DartBox does not support emulating the architecture of this VM." = "Ta wersja DartBox nie wspiera emulacji architektury tej wirtualnej maszyny.";
 "Error trying to restore external drives and shares: %@" = "Wystąpił błąd podczas próby odzyskania dysku zewnętrznego i współdzielonego katalogu: %@";
 "Error trying to start shared directory: %@" = "Wystąpił błąd podczas próby uruchomienia współdzielonego katalogu ：%@";
 "Error trying to restore removable drives: %@" = "Wystąpił błąd podczas próby odzyskania dysków zewnętrznych: %@";

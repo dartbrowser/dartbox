@@ -1,5 +1,6 @@
 //
 // Copyright © 2021 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -34,11 +35,9 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
         }
         
         var supportsDisposibleMode: Bool {
-            if #available(macOS 27, *) {
-                return true
-            } else {
-                return false
-            }
+            // DartBox: macOS 27 discards the changes of a run with ephemeral overlays and older versions
+            // with APFS clones of the disks, see `DartDisposableStorage`
+            true
         }
         
         var supportsRecoveryMode: Bool {
@@ -128,6 +127,9 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
 
     /// Holds the ephemeral copy-on-write layers while running without saving changes
     private var disposableOverlayDirectoryURL: URL?
+
+    /// DartBox sandbox policy applied to the current run, or to the last one when the VM is stopped
+    private(set) var sandboxPolicy: DartSandboxPolicy?
 
     /// `UTMAppleUSBPassthroughState` on macOS 27, always nil on older versions
     private var usbPassthroughState: Any?
@@ -224,6 +226,9 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
     ///   - options: Options for startup
     ///   - guestProvisioning: If set, account to create in the guest. This is never saved.
     func start(options: UTMVirtualMachineStartOptions, guestProvisioning: UTMAppleGuestProvisioningOptions?) async throws {
+        // DartBox: Sandbox Mode decides whether this run keeps its changes
+        let sandboxPolicy = DartSandboxPolicy.current
+        let options = try sandboxPolicy.effectiveStartOptions(options, supportsDisposibleMode: Self.capabilities.supportsDisposibleMode)
         var vzGuestProvisioning: Any?
         if let guestProvisioning = guestProvisioning {
             // this must fail before the error handling below which discards any saved state
@@ -238,6 +243,7 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
             return
         }
         state = .starting
+        self.sandboxPolicy = sandboxPolicy
         let isDisposible = options.contains(.bootDisposibleMode)
         do {
             let isSuspended = await registryEntry.isSuspended
@@ -259,6 +265,10 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
                 try await attachExternalDrives()
             }
             Task { @MainActor in
+                // DartBox: directories shared while the VM runs are not passed to a sandboxed guest
+                guard !sandboxPolicy.blocksDirectorySharing else {
+                    return
+                }
                 let tag = config.shareDirectoryTag
                 sharedDirectoriesChanged = config.sharedDirectoriesPublisher.sink { [weak self] newShares in
                     guard let self = self else {
@@ -273,7 +283,7 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
             if screenshotTimer == nil {
                 screenshotTimer = startScreenshotTimer()
             }
-            if #available(macOS 27, *), hasUsbRedirection {
+            if #available(macOS 27, *), hasUsbRedirection, !sandboxPolicy.blocksUsbSharing {
                 // failures here must not stop the virtual machine
                 Task { @MainActor in
                     await startUsbPassthrough()
@@ -297,10 +307,9 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
     }
 
     /// Create a directory for the ephemeral copy-on-write layers of a disposable run
+    ///
+    /// Before macOS 27, it holds APFS clones of the disks instead, see `DartDisposableStorage`.
     private func createDisposableOverlayDirectory() throws {
-        guard #available(macOS 27, *) else {
-            throw UTMAppleVirtualMachineError.operationNotAvailable
-        }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("disposable-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         disposableOverlayDirectoryURL = url
@@ -704,7 +713,7 @@ final class UTMAppleVirtualMachine: UTMVirtualMachine {
             let serialPort = UTMSerialPort(portNamed: name, readFileHandle: slaveTtyHandle, writeFileHandle: slaveTtyHandle, terminalFileHandle: terminalTtyHandle)
             config.serials[i].interface = serialPort
         }
-        let vzConfig = try config.appleVZConfiguration(disposableOverlayDirectoryURL: disposableOverlayDirectoryURL)
+        let vzConfig = try config.appleVZConfiguration(disposableOverlayDirectoryURL: disposableOverlayDirectoryURL, sandboxPolicy: sandboxPolicy)
         var usbControllerDelegate: AnyObject?
         if #available(macOS 27, *), hasUsbRedirection {
             if isRestoring {

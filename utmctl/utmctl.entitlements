@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM</string>
+		<string>$(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox</string>
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
@@ -12,9 +12,9 @@
 	<true/>
 	<key>com.apple.security.scripting-targets</key>
 	<dict>
-		<key>$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM</key>
+		<key>$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox</key>
 		<array>
-			<string>com.utmapp.UTM.vm-access</string>
+			<string>com.dartbrowser.dartbox.vm-access</string>
 		</array>
 	</dict>
 </dict>

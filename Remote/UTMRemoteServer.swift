@@ -1,5 +1,6 @@
 //
 // Copyright © 2023 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -117,6 +118,11 @@ actor UTMRemoteServer {
     }
 
     func start() async {
+        // DartBox: virtual machines are never exposed to other devices
+        guard DartBox.isRemoteServerAvailable else {
+            logger.info("The remote server is not available in DartBox.")
+            return
+        }
         do {
             try await center.requestAuthorization(options: .alert)
         } catch {

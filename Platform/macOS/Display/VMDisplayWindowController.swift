@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -307,7 +308,7 @@ class VMDisplayWindowController: NSWindowController, UTMVirtualMachineDelegate {
             var preventIdleSleepAssertion: IOPMAssertionID = .zero
             let success = IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleSystemSleep as CFString,
                                                       IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                                      "UTM Virtual Machine Running" as CFString,
+                                                      "DartBox Virtual Machine Running" as CFString,
                                                       &preventIdleSleepAssertion)
             if success == kIOReturnSuccess {
                 self.preventIdleSleepAssertion = preventIdleSleepAssertion

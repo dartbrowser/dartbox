@@ -153,7 +153,7 @@
 "Cannot find AltServer for JIT enable. You cannot run VMs until JIT is enabled." = "Der AltServer für JIT wurde nicht gefunden. Die VMs können nicht starten, bis JIT aktiviert wurde.";
 
 /* UTMData */
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "Die VM konnte nicht importiert werden. Möglicherweise wurde sie in einer neueren oder inkompatiblen Version von UTM erstellt.";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "Die VM konnte nicht importiert werden. Möglicherweise wurde sie in einer neueren oder inkompatiblen Version von DartBox erstellt.";
 
 /* No comment provided by engineer. */
 "Caps Lock (⇪) is treated as a key" = "Die Feststelltaste (⇪) wird als einzelner Tastendruck behandelt";
@@ -463,7 +463,7 @@
 "Italic, Bold" = "Kursiv & Fett";
 
 /* No comment provided by engineer. */
-"Keep UTM running after last window is closed and all VMs are shut down" = "UTM weiter ausführen, wenn alle Fenster geschlossen und alle VMs beendet wurden";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "DartBox weiter ausführen, wenn alle Fenster geschlossen und alle VMs beendet wurden";
 
 /* No comment provided by engineer. */
 "License" = "Lizenz";
@@ -662,7 +662,7 @@
 "Quit" = "Beenden";
 
 /* VMQemuDisplayMetalWindowController */
-"Quitting UTM will kill all running VMs." = "Mit dem Beenden von UTM werden alle laufenden VMs direkt beendet.";
+"Quitting DartBox will kill all running VMs." = "Mit dem Beenden von DartBox werden alle laufenden VMs direkt beendet.";
 
 /* No comment provided by engineer. */
 "Raw Image" = "Image im Raw Format";
@@ -747,7 +747,7 @@
 "Select where to save debug log:" = "Ort zum Exportieren des Debug Log auswählen:";
 
 /* SavePanel */
-"Select where to save UTM Virtual Machine:" = "Speicherort der VM auswählen:";
+"Select where to save the virtual machine:" = "Speicherort der VM auswählen:";
 
 /* No comment provided by engineer. */
 "Selected:" = "Ausgewählt:";
@@ -847,7 +847,7 @@
 "The host operating system needs to be updated to support one or more features requested by the guest." = "Ihr Host-Betriebssystem muss aktualisiert werden, um ein oder mehrere von der VM angeforderte Features freizuschalten.";
 
 /* No comment provided by engineer. */
-"The selected architecture is unsupported in this version of UTM." = "Die gewählte Architektur wird in dieser Version von UTM nicht unterstützt.";
+"The selected architecture is unsupported in this version of DartBox." = "Die gewählte Architektur wird in dieser Version von DartBox nicht unterstützt.";
 
 /* VMWizardState */
 "The selected boot image contains the word '%@' but the guest architecture is '%@'. Please ensure you have selected an image that is compatible with '%@'." = "Das gewählte Start-Abbild enthält das Wort „%1$@”, die Gast-Architektur ist jedoch „%2$@”. Bitte stellen Sie sicher, dass Sie ein passendes Abbild für „%3$@” ausgewählt haben.";
@@ -859,19 +859,19 @@
 "The virtual machine is in an invalid state." = "Die VM ist in einem ungültigen Zustand.";
 
 /* Error shown when importing a ZIP file from web that doesn't contain a UTM Virtual Machine. */
-"There is no UTM file in the downloaded ZIP archive." = "Im heruntergeladenen ZIP-Archiv befindet sich keine UTM-Datei.";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "Im heruntergeladenen ZIP-Archiv befindet sich keine DartBox-Datei.";
 
 /* No comment provided by engineer. */
 "This build does not emulation." = "Emulation wird in dieser Version nicht unterstützt.";
 
 /* UTMQemuVirtualMachine */
-"This build of UTM does not support emulating the architecture of this VM." = "Die Emulation dieser Gast-Architektur wird in dieser Version nicht unterstützt.";
+"This build of DartBox does not support emulating the architecture of this VM." = "Die Emulation dieser Gast-Architektur wird in dieser Version nicht unterstützt.";
 
 /* VMConfigSystemView */
 "This change will reset all settings" = "Diese Änderung setzt sämtliche anderen Einstellungen zurück";
 
 /* UTMConfiguration */
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "Diese Konfiguration stammt aus einer neueren Version von UTM und wird nicht unterstützt.";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "Diese Konfiguration stammt aus einer neueren Version von DartBox und wird nicht unterstützt.";
 
 /* UTMConfiguration */
 "This configuration is too old and is not supported." = "Diese Konfiguration ist veraltet und wird von dieser Version nicht unterstützt.";
@@ -958,7 +958,7 @@
 "USB Sharing" = "USB-Freigabe";
 
 /* No comment provided by engineer. */
-"USB sharing not supported in this build of UTM." = "Die USB-Freigabe wird in dieser Version von UTM nicht unterstützt.";
+"USB sharing is not available in DartBox." = "Die USB-Freigabe wird in dieser Version von DartBox nicht unterstützt.";
 
 /* No comment provided by engineer. */
 "Use Command+Option (⌘+⌥) for input capture/release" = "Drücken Sie CMD+OPT (⌘+⌥), um die Tastatur und den Mauszeiger ausschließlich in der VM zu nutzen oder wieder für alle anderen Anwendungen freizugeben.";
@@ -992,7 +992,7 @@
 "Waiting for VM to connect to display..." = "Warte auf Verbindung der VM zum Display…";
 
 /* No comment provided by engineer. */
-"Welcome to UTM" = "Willkommen bei UTM";
+"Welcome to DartBox" = "Willkommen bei DartBox";
 
 /* No comment provided by engineer. */
 "Windows" = "Windows";

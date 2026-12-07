@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,12 +19,14 @@ import Foundation
 import AppKit
 import ArgumentParser
 import ScriptingBridge
+import Security
 
 @main
 struct UTMCtl: ParsableCommand {
     static var configuration = CommandConfiguration(
-        commandName: "utmctl",
-        abstract: "CLI tool for controlling UTM virtual machines.",
+        commandName: "dartctl",
+        abstract: "Control DartBox virtual machines and the disposable sessions AI agents run in.",
+        discussion: "Virtual machines start in disposable mode: everything the guest changes is thrown away when it stops. Use `start --persistent` to install software in a template, and `session create` to give an agent its own disposable copy of a template.",
         subcommands: [
             Version.self,
             List.self,
@@ -38,7 +41,11 @@ struct UTMCtl: ParsableCommand {
             Delete.self,
             DiscardState.self,
             USB.self,
-            Snapshot.self
+            Snapshot.self,
+            Session.self,
+            Screenshot.self,
+            Input.self,
+            Panic.self
         ]
     )
 }
@@ -63,7 +70,7 @@ extension UTMAPICommand {
             utmApp.setAutoTerminate!(false)
             if let windows = utmApp.windows!() as? [UTMScriptingWindow] {
                 for window in windows {
-                    if window.name == "UTM" {
+                    if window.name == "DartBox" {
                         window.closeSaving!(.no, savingIn: nil)
                         break
                     }
@@ -85,11 +92,20 @@ extension UTMAPICommand {
     ///   - application: Scripting bridge application
     /// - Returns: Virtual machine for identifier
     func virtualMachine(forIdentifier identifier: UTMCtl.VMIdentifier, in application: UTMScriptingApplication) throws -> UTMScriptingVirtualMachine {
+        try virtualMachine(withIdentifier: identifier.identifier, in: application)
+    }
+
+    /// Get a virtual machine from its UUID or complete name
+    /// - Parameters:
+    ///   - identifier: UUID or name
+    ///   - application: Scripting bridge application
+    /// - Returns: Virtual machine for identifier
+    func virtualMachine(withIdentifier identifier: String, in application: UTMScriptingApplication) throws -> UTMScriptingVirtualMachine {
         let list = application.virtualMachines!()
         return try withErrorsSilenced(application) {
-            if let vm = list.object(withID: identifier.identifier) as? UTMScriptingVirtualMachine, vm.id!() == identifier.identifier {
+            if let vm = list.object(withID: identifier) as? UTMScriptingVirtualMachine, vm.id!() == identifier {
                 return vm
-            } else if let vm = list.object(withName: identifier.identifier) as? UTMScriptingVirtualMachine, vm.name! == identifier.identifier {
+            } else if let vm = list.object(withName: identifier) as? UTMScriptingVirtualMachine, vm.name! == identifier {
                 return vm
             } else {
                 throw UTMCtl.APIError.virtualMachineNotFound
@@ -120,7 +136,7 @@ extension UTMAPICommand {
         }
     }
 
-    /// Find the path to UTM.app
+    /// Find the path to DartBox.app
     private var utmAppUrl: URL {
         if let executableURL = Bundle.main.executableURL?.resolvingSymlinksInPath() {
             let utmURL = executableURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -128,7 +144,7 @@ extension UTMAPICommand {
                 return utmURL
             }
         }
-        return URL(fileURLWithPath: "/Applications/UTM.app")
+        return URL(fileURLWithPath: "/Applications/DartBox.app")
     }
     
     func withErrorsSilenced<Result>(_ application: UTMScriptingApplication, body: () throws -> Result) rethrows -> Result {
@@ -160,7 +176,7 @@ extension UTMCtl {
                 FileHandle.standardError.write(user)
             }
             if error.domain == NSOSStatusErrorDomain && error.code == errAEEventNotPermitted {
-                FileHandle.standardError.write("NOTE: utmctl does not work from SSH sessions or before logging in.")
+                FileHandle.standardError.write("NOTE: dartctl does not work from SSH sessions or before logging in.")
             }
             return nil
         }
@@ -274,8 +290,11 @@ extension UTMCtl {
         
         @OptionGroup var identifer: VMIdentifier
         
-        @Flag(help: "Run VM as a snapshot and do not save changes to disk.")
+        @Flag(help: "Do not save the changes made by the guest. This is the default unless --persistent or --recovery is given.")
         var disposable: Bool = false
+
+        @Flag(help: "Keep the changes made by the guest, to install or update a template.")
+        var persistent: Bool = false
 
         @Flag(help: "Boot a VM in recovery mode.")
         var recovery: Bool = false
@@ -327,10 +346,24 @@ extension UTMCtl {
             }
         }
         
+        struct PersistenceError: LocalizedError {
+            var errorDescription: String? {
+                "You can only specify one of: --disposable or --persistent"
+            }
+        }
+
         func validate() throws {
             guard !recovery || provisioning.username == nil else {
                 throw ProvisioningRecoveryError()
             }
+            guard !(disposable && persistent) else {
+                throw PersistenceError()
+            }
+        }
+
+        /// DartBox: runs are disposable unless the changes are asked for, which booting into recovery implies
+        var isSaving: Bool {
+            persistent || (recovery && !disposable)
         }
         
         /// Read a password from standard input without showing it when typed at a terminal
@@ -374,7 +407,7 @@ extension UTMCtl {
                     throw ValidationError("Invalid --env '\(entry)': expected name=value")
                 }
             }
-            vm.startSaving!(!disposable, recovery: recovery, provisioning: provisioningOptions, environment: env.isEmpty ? nil : env)
+            vm.startSaving!(isSaving, recovery: recovery, provisioning: provisioningOptions, environment: env.isEmpty ? nil : env)
         }
     }
 }
@@ -969,7 +1002,7 @@ extension UTMCtl {
         @Flag(name: .shortAndLong, help: "Show debug logging.")
         var debug: Bool = false
         
-        @Flag(help: "Hide the main UTM window.")
+        @Flag(help: "Hide the main DartBox window.")
         var hide: Bool = false
     }
 }

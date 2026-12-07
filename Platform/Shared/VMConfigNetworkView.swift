@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -54,9 +55,9 @@ struct VMConfigNetworkView: View {
                                 Text(interface.name)
                                     .tag(interface.uuid as String?)
                             }
-                        }.help("You can configure additional host networks in UTM Settings.")
+                        }.help("You can configure additional host networks in DartBox Settings.")
                         if config.hostNetUuid != nil {
-                            Text("Note: No DHCP will be provided by UTM")
+                            Text("Note: No DHCP will be provided by DartBox")
                         }
                     }
                     #endif

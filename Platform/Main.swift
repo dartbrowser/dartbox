@@ -1,5 +1,6 @@
 //
 // Copyright © 2020 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,7 +23,7 @@ import AppKit
 import UIKit
 #endif
 
-let logger = Logger(label: "com.utmapp.UTM") { label in
+let logger = Logger(label: "com.dartbrowser.dartbox.DartBox") { label in
     var utmLogger = UTMLoggingSwift(label: label)
     var stdOutLogger = StreamLogHandler.standardOutput(label: label)
     #if DEBUG

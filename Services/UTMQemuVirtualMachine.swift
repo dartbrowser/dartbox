@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -335,12 +336,17 @@ extension UTMQemuVirtualMachine {
         return nil
     }
     
-    private func _start(options: UTMVirtualMachineStartOptions, environment: [String: String]) async throws {
+    private func _start(options: UTMVirtualMachineStartOptions, environment: [String: String], sandboxPolicy: DartSandboxPolicy) async throws {
         // check if we can actually start this VM
         guard await isSupported else {
             throw UTMQemuVirtualMachineError.emulationNotSupported
         }
-        let networks = await config.networks
+        // DartBox: refuse settings that would break the sandbox before anything is started
+        try await MainActor.run {
+            try sandboxPolicy.validate(config)
+            config.qemu.sandboxPolicy = sandboxPolicy
+        }
+        let networks = await config.activeNetworks
         if !UTMCapabilities.current.contains(.hasVmnetEntitlement) && networks.contains(where: { $0.isVmnet }) {
             throw UTMQemuVirtualMachineError.vmnetNotEntitled
         }
@@ -413,7 +419,7 @@ extension UTMQemuVirtualMachine {
         if await !config.sound.isEmpty {
             options.insert(.hasAudio)
         }
-        if await config.sharing.hasClipboardSharing {
+        if await config.isClipboardSharingActive {
             options.insert(.hasClipboardSharing)
         }
         if await config.sharing.isDirectoryShareReadOnly {
@@ -494,7 +500,9 @@ extension UTMQemuVirtualMachine {
         
         // set up SPICE sharing and removable drives
         try await self.restoreExternalDrives(withMounting: !isSuspended || isStateMissing)
-        if let ioService = interface as? UTMSpiceIO {
+        if sandboxPolicy.blocksDirectorySharing {
+            // DartBox: the sandbox shares no host directory with the guest
+        } else if let ioService = interface as? UTMSpiceIO {
             try await self.restoreSharedDirectory(for: ioService)
         } else {
             // TODO: implement shared directory in remote interface
@@ -546,10 +554,13 @@ extension UTMQemuVirtualMachine {
         guard state == .stopped else {
             throw UTMQemuVirtualMachineError.invalidVmState
         }
+        // DartBox: Sandbox Mode decides whether this run keeps its changes
+        let sandboxPolicy = DartSandboxPolicy.current
+        let options = try sandboxPolicy.effectiveStartOptions(options, supportsDisposibleMode: Self.capabilities.supportsDisposibleMode)
         state = .starting
         do {
             startTask = Task {
-                try await _start(options: options, environment: environment)
+                try await _start(options: options, environment: environment, sandboxPolicy: sandboxPolicy)
             }
             defer {
                 startTask = nil
@@ -1183,7 +1194,7 @@ extension UTMQemuVirtualMachineError: LocalizedError {
         case .failedToAccessShortcut:
             return NSLocalizedString("Failed to access data from shortcut.", comment: "UTMQemuVirtualMachine")
         case .emulationNotSupported:
-            return NSLocalizedString("This build of UTM does not support emulating the architecture of this VM.", comment: "UTMQemuVirtualMachine")
+            return NSLocalizedString("This build of DartBox does not support emulating the architecture of this VM.", comment: "UTMQemuVirtualMachine")
         case .qemuError(let message):
             return message
         case .accessDriveImageFailed: return NSLocalizedString("Failed to access drive image path.", comment: "UTMQemuVirtualMachine")
@@ -1198,7 +1209,7 @@ extension UTMQemuVirtualMachineError: LocalizedError {
         case .vulkanVersionNotSupported:
             return NSLocalizedString("Host OS version is too old to support the selected Vulkan driver.", comment: "UTMQemuVirtualMachine")
         case .vmnetNotEntitled:
-            return NSLocalizedString("This build of UTM does not have the entitlement for Shared Network, Host Only or Bridged networking. Change the network mode to Emulated VLAN.", comment: "UTMQemuVirtualMachine")
+            return NSLocalizedString("DartBox does not use Shared Network, Host Only or Bridged networking for QEMU virtual machines, so the guest never joins a network of your Mac. Change the network mode to Emulated VLAN.", comment: "UTMQemuVirtualMachine")
         }
     }
 }

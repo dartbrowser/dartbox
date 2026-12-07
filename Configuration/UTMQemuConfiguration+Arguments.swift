@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -1121,7 +1122,8 @@ import Virtualization // for getting network interfaces
             f("usb-kbd,bus=usb-bus.0")
         }
         #if WITH_USB
-        let maxDevices = input.maximumUsbShare
+        // DartBox: no USB redirection channels when the sandbox blocks USB sharing
+        let maxDevices = isUsbSharingActive ? input.maximumUsbShare : 0
         let buses = (maxDevices + 2) / 3
         if input.usbBusSupport == .usb3_0 {
             var controller = "qemu-xhci"
@@ -1210,6 +1212,8 @@ import Virtualization // for getting network interfaces
     #endif
     
     @QEMUArgumentBuilder private var networkArguments: [QEMUArgument] {
+        // DartBox: an offline sandbox has no network devices at all
+        let networks = activeNetworks
         for i in networks.indices {
             if (isSparc && networks[i].hardware.rawValue == QEMUNetworkDevice_sparc.lance.rawValue) ||
                 (isClassicMacM68K && networks[i].hardware.rawValue == QEMUNetworkDevice_m68k.dp8393x.rawValue) {
@@ -1312,7 +1316,7 @@ import Virtualization // for getting network interfaces
         guard system.architecture.hasAgentSupport && system.target.hasAgentSupport else {
             return false
         }
-        return sharing.hasClipboardSharing || sharing.directoryShareMode == .webdav || displays.contains(where: { $0.isDynamicResolution })
+        return isClipboardSharingActive || activeDirectoryShareMode == .webdav || displays.contains(where: { $0.isDynamicResolution })
     }
     
     @QEMUArgumentBuilder private var sharingArguments: [QEMUArgument] {
@@ -1338,14 +1342,14 @@ import Virtualization // for getting network interfaces
             f("virtserialport,chardev=vdagent,name=com.redhat.spice.0")
             f("-chardev")
             f("spicevmc,id=vdagent,debug=0,name=vdagent")
-            if sharing.directoryShareMode == .webdav {
+            if activeDirectoryShareMode == .webdav {
                 f("-device")
                 f("virtserialport,chardev=charchannel1,id=channel1,name=org.spice-space.webdav.0")
                 f("-chardev")
                 f("spiceport,name=org.spice-space.webdav.0,id=charchannel1")
             }
         }
-        if system.architecture.hasSharingSupport && sharing.directoryShareMode == .virtfs, let url = sharing.directoryShareUrl {
+        if system.architecture.hasSharingSupport && activeDirectoryShareMode == .virtfs, let url = sharing.directoryShareUrl {
             f("-fsdev")
             "local"
             "id=virtfs0"

@@ -17,7 +17,7 @@
 
 // UTMConfiguration.swift
 "This configuration is too old and is not supported." = "이 구성 파일은 너무 오래되어 더 이상 지원되지 않습니다.";
-"This configuration is saved with a newer version of UTM and is not compatible with this version." = "이 구성 파일은 상위 버전의 UTM에서 저장되어 현재 버전과 호환되지 않습니다.";
+"This configuration is saved with a newer version of DartBox or UTM and is not compatible with this version." = "이 구성 파일은 상위 버전의 DartBox에서 저장되어 현재 버전과 호환되지 않습니다.";
 "An invalid value of '%@' is used in the configuration file." = "구성 파일에 유효하지 않은 값 '%@'이(가) 사용되었습니다.";
 "The backend for this configuration is not supported." = "이 구성 파일의 백엔드는 더 이상 지원되지 않습니다.";
 "The drive '%@' already exists and cannot be created." = "드라이브 '%@'이(가) 이미 존재하여 새로 생성할 수 없습니다.";
@@ -123,7 +123,7 @@
 "Suspend is not supported when GPU acceleration is enabled." = "GPU 가속이 활성화된 경우 일시 중지가 지원되지 않습니다.";
 "Suspend is not supported when an emulated NVMe device is active." = "에뮬레이트된 NVMe 장치가 활성 상태인 경우 일시 중지가 지원되지 않습니다.";
 "Failed to access data from shortcut." = "바로가기로부터 데이터에 접근할 수 없습니다.";
-"This build of UTM does not support emulating the architecture of this VM." = "현재 UTM 빌드에서는 이 가상 머신의 아키텍처를 에뮬레이트할 수 없습니다.";
+"This build of DartBox does not support emulating the architecture of this VM." = "현재 DartBox 빌드에서는 이 가상 머신의 아키텍처를 에뮬레이트할 수 없습니다.";
 "Failed to access drive image path." = "드라이브 이미지 경로에 접근할 수 없습니다.";
 "Failed to access shared directory." = "공유 디렉터리에 접근할 수 없습니다.";
 "The virtual machine is in an invalid state." = "가상 머신이 유효하지 않은 상태입니다.";
@@ -344,11 +344,11 @@
 "To capture input or to release the capture, press Command and Option at the same time." = "입력을 캡처 또는 해제하려면, Command 키와 Option 키를 동시에 누르세요.";
 
 // AppDelegate.swift
-"Quitting UTM will kill all running VMs." = "UTM을 종료하면 실행 중인 모든 가상 머신이 강제 종료됩니다.";
+"Quitting DartBox will kill all running VMs." = "DartBox을 종료하면 실행 중인 모든 가상 머신이 강제 종료됩니다.";
 
 // SettingsView.swift
 "Application" = "프로그램";
-"Keep UTM running after last window is closed and all VMs are shut down" = "마지막 창이 닫히고 모든 가상 머신이 종료된 후에도 UTM 실행 유지";
+"Keep DartBox running after last window is closed and all VMs are shut down" = "마지막 창이 닫히고 모든 가상 머신이 종료된 후에도 DartBox 실행 유지";
 "Show dock icon" = "Dock에 아이콘 표시";
 "Show menu bar icon" = "메뉴 바에 아이콘 표시";
 "Prevent system from sleeping when any VM is running" = "실행 중인 가상 머신이 있으면 시스템 절전 방지";
@@ -408,13 +408,13 @@
 "This virtual machine cannot be run on this machine." = "이 가상 머신은 이 기기에서 실행될 수 없습니다.";
 
 // UTMMenuBarExtraScene.swift
-"Show UTM" = "UTM 표시";
+"Show DartBox" = "DartBox 표시";
 "Show the main window." = "메인 창을 표시합니다.";
 "Hide dock icon on next launch" = "다음 실행 시 Dock 아이콘 숨기기";
-"Requires restarting UTM to take affect." = "활성화하려면 UTM을 다시 시작해야 합니다.";
+"Requires restarting DartBox to take effect." = "활성화하려면 DartBox을 다시 시작해야 합니다.";
 "No virtual machines found." = "가상 머신이 존재하지 않습니다.";
 "Quit" = "종료";
-"Terminate UTM and stop all running VMs." = "UTM을 종료하고 실행 중인 모든 가상 머신을 중지합니다.";
+"Terminate DartBox and stop all running VMs." = "DartBox을 종료하고 실행 중인 모든 가상 머신을 중지합니다.";
 "Start" = "시작";
 "Stop" = "중지";
 "Suspend" = "일시 중지";
@@ -560,7 +560,7 @@
 
 // SavePanel.swift
 "Select where to save debug log:" = "디버그 로그를 저장할 위치를 선택하세요 :";
-"Select where to save UTM Virtual Machine:" = "UTM 가상 머신을 저장할 위치를 선택하세요 :";
+"Select where to save the virtual machine:" = "DartBox 가상 머신을 저장할 위치를 선택하세요 :";
 "Select where to export QEMU command:" = "QEMU 명령줄을 내보낼 위치를 선택하세요 :";
 
 
@@ -740,7 +740,7 @@
 "If enabled, the default input devices will be emulated on the USB bus." = "활성화한 경우 기본 입력 장치가 USB 버스에서 에뮬레이트됩니다.";
 "USB Support" = "USB 지원";
 "USB Sharing" = "USB 공유";
-"USB sharing not supported in this build of UTM." = "이 UTM 빌드에서는 USB 공유가 지원되지 않습니다.";
+"USB sharing is not available in DartBox." = "이 DartBox 빌드에서는 USB 공유가 지원되지 않습니다.";
 "Share USB devices from host" = "호스트로부터 USB 장치 공유";
 "Maximum Shared USB Devices" = "최대 공유 USB 장치 개수";
 "Additional Settings" = "추가 설정";
@@ -828,7 +828,7 @@
 "Your device has %llu MB of memory and the estimated usage is %llu MB." = "이 기기의 가용 메모리는 %1$llu MB 이며, 예상 메모리 사용량은 %2$llu MB 입니다.";
 "Any unsaved changes will be lost." = "저장하지 않은 변경 사항을 잃게 됩니다.";
 "Architecture" = "아키텍처";
-"The selected architecture is unsupported in this version of UTM." = "이 UTM 버전에선 선택한 아키텍처가 지원되지 않습니다.";
+"The selected architecture is unsupported in this version of DartBox." = "이 DartBox 버전에선 선택한 아키텍처가 지원되지 않습니다.";
 "Hide Unused…" = "미사용 숨기기…";
 "Show All…" = "모두 표시…";
 
@@ -881,7 +881,7 @@
 "Create a new VM" = "가상 머신을 새로 생성합니다.";
 
 // VMPlaceholderView.swift
-"Welcome to UTM" = "UTM에 오신 것을 환영합니다.";
+"Welcome to DartBox" = "DartBox에 오신 것을 환영합니다.";
 "Create a New Virtual Machine" = "새로운 가상 머신 생성";
 "Browse UTM Gallery" = "UTM 갤러리 탐색";
 "User Guide" = "사용자 가이드";
@@ -908,7 +908,7 @@
 "Run selected VM" = "선택한 가상 머신을 실행합니다.";
 "Edit selected VM" = "선택한 가상 머신을 편집합니다.";
 "Preferences" = "환경 설정";
-"Show UTM preferences" = "UTM 환경 설정을 표시합니다.";
+"Show DartBox settings" = "DartBox 환경 설정을 표시합니다.";
 
 // VMWizardDrivesView.swift
 "Storage" = "저장소";
@@ -975,7 +975,7 @@
 
 // VMWizardSharingView.swift
 "Shared Directory Path" = "공유 디렉터리 경로";
-"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. See UTM support pages for more details." = "가상 머신 내에서 접근 가능한 디렉터리를 선택적으로 지정할 수 있습니다. 공유 디렉터리 지원 여부는 게스트 운영체제에 따라 다르며, 추가적인 게스트 드라이버 설치가 필요할 수 있습니다. 자세한 내용은 UTM 지원 페이지를 참고해 주세요.";
+"Optionally select a directory to make accessible inside the VM. Note that support for shared directories varies by the guest operating system and may require additional guest drivers to be installed. Sandbox Mode blocks shared directories unless you allow them in Settings." = "가상 머신 내에서 접근 가능한 디렉터리를 선택적으로 지정할 수 있습니다. 공유 디렉터리 지원 여부는 게스트 운영체제에 따라 다르며, 추가적인 게스트 드라이버 설치가 필요할 수 있습니다. 자세한 내용은 DartBox 지원 페이지를 참고해 주세요.";
 "Share is read only" = "읽기 전용 공유";
 
 // VMWizardStartView.swift
@@ -1030,7 +1030,7 @@
 "Cancel Download" = "다운로드 취소";
 
 // UTMUnavailableVMView.swift
-"This virtual machine must be re-added to UTM by opening it with Finder. You can find it at the path: %@" = "이 가상 머신은 Finder에서 열어 UTM에 다시 추가해야 합니다. 다음 경로에서 가상 머신을 찾을 수 있습니다: %@";
+"This virtual machine must be re-added to DartBox by opening it with Finder. You can find it at the path: %@" = "이 가상 머신은 Finder에서 열어 DartBox에 다시 추가해야 합니다. 다음 경로에서 가상 머신을 찾을 수 있습니다: %@";
 "This virtual machine cannot be found at: %@" = "가상 머신이 이 경로에 존재하지 않습니다: %@";
 
 // UTMTips.swift
@@ -1050,7 +1050,7 @@
 "This virtual machine is currently unavailable, make sure it is not open in another session." = "이 가상 머신은 현재 사용할 수 없습니다. 다른 세션에서 열려 있지 않은지 확인해 주세요.";
 "Failed to clone VM." = "가상 머신을 복제하는 데 실패했습니다.";
 "Unable to add a shortcut to the new location." = "새로운 위치로 바로 가기를 추가할 수 없습니다.";
-"Cannot import this VM. Either the configuration is invalid, created in a newer version of UTM, or on a platform that is incompatible with this version of UTM." = "이 가상 머신을 가져올 수 없습니다. 구성이 잘못되었거나, 상위 UTM 버전에서 생성되었거나, 이 UTM 버전과 호환되지 않는 플랫폼에서 생성되었을 수 있습니다.";
+"Cannot import this VM. Either the configuration is invalid, created in a newer version of DartBox or UTM, or on a platform that is incompatible with this version of DartBox." = "이 가상 머신을 가져올 수 없습니다. 구성이 잘못되었거나, 상위 DartBox 버전에서 생성되었거나, 이 DartBox 버전과 호환되지 않는 플랫폼에서 생성되었을 수 있습니다.";
 "Failed to parse imported VM." = "가져온 가상 머신의 구성을 파싱하는 데 실패했습니다.";
 "Cannot find AltServer for JIT enable. You cannot run VMs until JIT is enabled." = "JIT 활성화를 위한 AltServer를 찾을 수 없스니다. JIT가 활성화되기 전까지는 가상 머신을 실행할 수 없습니다.";
 "AltJIT error: %@" = "AltJIT 오류: %@";
@@ -1062,7 +1062,7 @@
 "Failed to reconnect to the server." = "서버에 다시 연결하는 데 실패했습니다.";
 
 // UTMDownloadVMTask.swift
-"There is no UTM file in the downloaded ZIP archive." = "다운로드한 ZIP 아카이브에 UTM 파일이 없습니다.";
+"There is no virtual machine (.utm) in the downloaded ZIP archive." = "다운로드한 ZIP 아카이브에 DartBox 파일이 없습니다.";
 "Failed to parse the downloaded VM." = "다운로드한 가상 머신을 파싱하는 데 실패했습니다.";
 
 // UTMDownloadSupportToolsTask.swift
@@ -1136,7 +1136,7 @@
 /* Scripting */
 
 // UTMScriptingUSBDeviceImpl.swift
-"UTM is not ready to accept commands." = "UTM이 명령어를 받을 준비가 되지 않았습니다.";
+"DartBox is not ready to accept commands." = "DartBox이 명령어를 받을 준비가 되지 않았습니다.";
 "The device cannot be found." = "장치를 찾을 수 없습니다.";
 "The device is not currently connected." = "장치가 현재 연결되지 않았습니다.";
 
@@ -1162,7 +1162,7 @@
 "No architecture specified in the configuration." = "구성에 아키텍처가 지정되어 있지 않습니다.";
 
 // UTMScriptingImportCommand.swift
-"A valid UTM file must be specified." = "유효한 UTM 파일을 지정해야 합니다.";
+"A valid virtual machine (.utm) must be specified." = "유효한 DartBox 파일을 지정해야 합니다.";
 "No file specified in the command." = "명령어에 파일이 지정되어 있지 않습니다.";
 
 

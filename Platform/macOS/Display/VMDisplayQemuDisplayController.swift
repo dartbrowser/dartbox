@@ -1,5 +1,6 @@
 //
 // Copyright © 2022 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -59,8 +60,8 @@ class VMDisplayQemuWindowController: VMDisplayWindowController {
             qemuVM.ioServiceDelegate = self
         }
         setControl(.drives, isEnabled: vmQemuConfig.drives.count > 0)
-        setControl(.sharedFolder, isEnabled: vmQemuConfig.sharing.directoryShareMode == .webdav) // virtfs cannot dynamically change
-        setControl(.usb, isEnabled: qemuVM.hasUsbRedirection)
+        setControl(.sharedFolder, isEnabled: vmQemuConfig.activeDirectoryShareMode == .webdav) // virtfs cannot dynamically change
+        setControl(.usb, isEnabled: qemuVM.hasUsbRedirection && vmQemuConfig.isUsbSharingActive)
         window!.title = defaultTitle
         window!.subtitle = defaultSubtitle
         super.enterLive()

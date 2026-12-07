@@ -1,5 +1,6 @@
 //
 // Copyright © 2021 osy. All rights reserved.
+// Modified by Dart Browser for DartBox, 2026.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -47,7 +48,7 @@ struct SavePanel: NSViewRepresentable {
                 savePanel.nameFieldStringValue = "debug"
                 savePanel.allowedContentTypes = [.appleLog]
             case .utmCopy(let vm), .utmMove(let vm):
-                savePanel.title = NSLocalizedString("Select where to save UTM Virtual Machine:", comment: "SavePanel")
+                savePanel.title = NSLocalizedString("Select where to save the virtual machine:", comment: "SavePanel")
                 savePanel.nameFieldStringValue = vm.pathUrl.lastPathComponent
                 savePanel.allowedContentTypes = [.UTM]
             }

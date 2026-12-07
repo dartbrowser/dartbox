@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
 
-<dictionary title="UTM Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+<dictionary title="DartBox Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
 
     <xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef" xpointer="xpointer(/dictionary/suite)"/>
     
-    <suite name="UTM Suite" code="UTMs" description="UTM virtual machines scripting suite.">
-        <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox Suite" code="UTMs" description="DartBox virtual machines scripting suite.">
+        <access-group identifier="com.dartbrowser.dartbox.vm-access" />
         
         <command name="make" code="corecrel" description="Create a new virtual machine.">
             <cocoa class="UTMScriptingCreateCommand"/>
@@ -26,7 +26,7 @@
           <property name="auto terminate" code="kRlW" type="boolean" description="Auto terminate the application when all windows are closed?">
               <cocoa key="isAutoTerminate"/>
           </property>
-          <property name="UTM version" code="UTMV" type="text" access="r" description="The version number of UTM.">
+          <property name="UTM version" code="UTMV" type="text" access="r" description="The version number of DartBox.">
               <cocoa key="version"/>
           </property>
         </class-extension>
@@ -66,7 +66,7 @@
         
         <command name="start" code="UTMvstar" description="Start a virtual machine or resume a suspended virtual machine.">
           <direct-parameter description="Virtual machine to start." type="virtual machine"/>
-          <parameter name="saving" code="SaVe" description="When false, do not save the VM changes to disk. Default value is true." type="boolean" optional="yes">
+          <parameter name="saving" code="SaVe" description="When true, save the changes made by the guest to disk. When false, discard them when the VM stops. When omitted, Sandbox Mode decides, which by default discards them." type="boolean" optional="yes">
             <cocoa key="saveFlag"/>
           </parameter>
           <parameter name="recovery" code="ReCo" description="When true, start the VM in recovery mode. Default value is false." type="boolean" optional="yes">
@@ -151,7 +151,7 @@
           <direct-parameter description="Snapshot to overwrite." type="snapshot"/>
         </command>
 
-        <command name="scan snapshots" code="UTMvscsn" description="Look through the disk images of a virtual machine for snapshots that UTM does not know about yet, and mark the ones whose data has gone missing. Only needed for snapshots made by other tools.">
+        <command name="scan snapshots" code="UTMvscsn" description="Look through the disk images of a virtual machine for snapshots that DartBox does not know about yet, and mark the ones whose data has gone missing. Only needed for snapshots made by other tools.">
           <direct-parameter description="Virtual machine to scan." type="virtual machine"/>
         </command>
 
@@ -197,7 +197,7 @@
             </parameter>
         </command>
         
-        <class name="virtual machine" code="UTMv" description="A virtual machine registered in UTM." plural="virtual machines">
+        <class name="virtual machine" code="UTMv" description="A virtual machine registered in DartBox." plural="virtual machines">
           <cocoa class="UTMScriptingVirtualMachineImpl"/>
 
           <property name="id" code="ID  " type="text" access="r"
@@ -321,8 +321,8 @@
         </class>
     </suite>
     
-    <suite name="UTM Guest Suite" code="UTMg" description="UTM virtual machine guest scripting suite. In order to use these commands, QEMU guest agent must be running.">
-        <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox Guest Suite" code="UTMg" description="DartBox virtual machine guest scripting suite. In order to use these commands, QEMU guest agent must be running.">
+        <access-group identifier="com.dartbrowser.dartbox.vm-access" />
         
         <class-extension extends="virtual machine" description="Guest agent access.">
             <element type="guest file" access="r"
@@ -534,8 +534,8 @@
         </command>
     </suite>
 
-    <suite name="UTM Configuration Suite" code="UTMc" description="UTM virtual machine configuration suite. Use this to create and configure virtual machines.">
-        <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox Configuration Suite" code="UTMc" description="DartBox virtual machine configuration suite. Use this to create and configure virtual machines.">
+        <access-group identifier="com.dartbrowser.dartbox.vm-access" />
         
         <class-extension extends="virtual machine" description="Virtual machine configuration.">
             <property name="configuration" code="CoFg" access="r"
@@ -562,7 +562,7 @@
           </parameter>
         </command>
 
-        <command name="reload configuration" code="UTMcReLd" description="Reload the configuration of the virtual machine from disk, discarding any unsaved in-memory changes. Useful when the .utm bundle has been modified externally (e.g. by an automation tool) and UTM's cached configuration needs to be refreshed. The VM must be in the stopped state.">
+        <command name="reload configuration" code="UTMcReLd" description="Reload the configuration of the virtual machine from disk, discarding any unsaved in-memory changes. Useful when the .utm bundle has been modified externally (e.g. by an automation tool) and DartBox's cached configuration needs to be refreshed. The VM must be in the stopped state.">
           <direct-parameter description="Virtual machine to reload." type="virtual machine"/>
         </command>
 
@@ -927,8 +927,8 @@
         </record-type>
     </suite>
     
-    <suite name="UTM USB Devices Suite" code="UTMu" description="UTM virtual machine USB devices suite. Use this to connect USB devices from the host to the guest.">
-        <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox USB Devices Suite" code="UTMu" description="DartBox virtual machine USB devices suite. Use this to connect USB devices from the host to the guest.">
+        <access-group identifier="com.dartbrowser.dartbox.vm-access" />
         
         <class-extension extends="application" description="An application's top level scripting object.">
           <element type="usb device" access="r"
@@ -986,8 +986,8 @@
         </command>
     </suite>
     
-    <suite name="UTM Registry Suite" code="UTMr" description="UTM virtual machine registry suite. Use this to update virtual machine registry.">
-           <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox Registry Suite" code="UTMr" description="DartBox virtual machine registry suite. Use this to update virtual machine registry.">
+           <access-group identifier="com.dartbrowser.dartbox.vm-access" />
            
            <class-extension extends="virtual machine" description="Virtual machine registry.">
                <property name="registry" code="ReGs" access="r"
@@ -1009,8 +1009,8 @@
            </command>
     </suite>
 
-    <suite name="UTM Input Automation Suite" code="UTMi" description="UTM virtual machine input automation suite. On the Apple backend, input goes through the virtual machine's display window, which must be open.">
-        <access-group identifier="com.utmapp.UTM.vm-access" />
+    <suite name="DartBox Input Automation Suite" code="UTMi" description="DartBox virtual machine input automation suite. On the Apple backend, input goes through the virtual machine's display window, which must be open.">
+        <access-group identifier="com.dartbrowser.dartbox.vm-access" />
 
         <class-extension extends="virtual machine" description="Display capture.">
             <responds-to command="capture screen">

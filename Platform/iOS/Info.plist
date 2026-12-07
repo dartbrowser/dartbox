@@ -145,6 +145,6 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>AppGroupIdentifier</key>
-	<string>group.$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM</string>
+	<string>group.$(PRODUCT_BUNDLE_PREFIX:default=com.dartbrowser.dartbox).DartBox</string>
 </dict>
 </plist>
