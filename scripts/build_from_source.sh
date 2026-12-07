@@ -30,7 +30,7 @@ INSTALL=0
 TEAM_ID=""
 IDENTITY=""
 REQUIRED_XCODE=27
-BREW_PACKAGES="bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator libxcb libxrandr"
+BREW_PACKAGES="bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator spirv-tools libxcb libxrandr"
 PYTHON_PACKAGES="six pyparsing pyyaml setuptools distlib mako"
 
 bold () { printf '\033[1m%s\033[0m\n' "$*"; }

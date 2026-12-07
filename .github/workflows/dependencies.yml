@@ -62,7 +62,7 @@ jobs:
         if: steps.published.outputs.exists != 'true' && steps.cache.outputs.cache-hit != 'true'
         run: |
           brew uninstall cmake || true
-          brew install bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator libxcb libxrandr
+          brew install bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator spirv-tools libxcb libxrandr
           pip3 install --break-system-packages --user six pyparsing pyyaml setuptools distlib mako
           rm -f /usr/local/lib/pkgconfig/*.pc
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"

@@ -107,7 +107,8 @@ To use another fork's releases, set `DARTBOX_DEPS_REPOSITORY=owner/repo`.
 `--tools` installs the build tools with Homebrew and pip. To install them yourself instead:
 
 ```sh
-brew install bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator libxcb libxrandr
+brew install bison pkg-config gettext glib-utils libgpg-error nasm make \
+  meson cmake llvm spirv-llvm-translator spirv-tools libxcb libxrandr
 python3 -m pip install --user six pyparsing pyyaml setuptools distlib mako
 ```
 
