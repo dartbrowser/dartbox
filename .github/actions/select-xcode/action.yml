@@ -14,14 +14,25 @@ runs:
         XCODE_PATH: ${{ inputs.xcode-path }}
       run: |
         XCODE="$XCODE_PATH"
+        # true if version $1 is newer than version $2, comparing major, minor and patch
+        newer () {
+          local IFS=.
+          local a=($1) b=($2) i x y
+          for i in 0 1 2; do
+            x=$((10#${a[i]:-0})); y=$((10#${b[i]:-0}))
+            [ "$x" -gt "$y" ] && return 0
+            [ "$x" -lt "$y" ] && return 1
+          done
+          return 1
+        }
         if [ -z "$XCODE" ]; then
-          BEST_MAJOR=0
+          BEST=0
           for app in /Applications/Xcode*.app; do
+            [ -L "$app" ] && continue   # Xcode.app is usually a link to one of the others
             version=$(defaults read "$app/Contents/Info" CFBundleShortVersionString 2>/dev/null) || continue
-            major=${version%%.*}
-            if [ "$major" -gt "$BEST_MAJOR" ]; then
+            if newer "$version" "$BEST"; then
               XCODE="$app"
-              BEST_MAJOR=$major
+              BEST=$version
             fi
           done
         fi
