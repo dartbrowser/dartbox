@@ -17,6 +17,11 @@ There is no DMG to sign, notarize or upload. Users build the tag with
    If not, run the Dependencies workflow (Actions → Dependencies → Run workflow) and wait
    for it.
 
+While the repository is private, the macOS jobs of both workflows (building DartBox and its
+dependencies) run only when started by hand with Run workflow, because GitHub bills macOS
+minutes for private repositories. Once the repository is public, they also run on every push
+to `main`, at no cost. Build provenance attestations are made only in a public repository.
+
 ## Making a release
 
 1. In [Build.xcconfig](../Build.xcconfig), bump `MARKETING_VERSION` following

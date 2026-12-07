@@ -39,6 +39,8 @@ jobs:
     name: Build DartBox (${{ matrix.arch }})
     runs-on: ${{ vars.RUNNER_IMAGE || 'macos-26' }}
     needs: static-checks
+    # macOS runners are free for public repositories only, so a private one runs this job on request
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     timeout-minutes: 360
     strategy:
       fail-fast: false
