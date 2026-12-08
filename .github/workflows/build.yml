@@ -238,6 +238,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Install DartBox as a user would
+        # with a token, gh is signed in, so the installer also checks the build attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/install.sh --dir "$RUNNER_TEMP/Applications" --bin-dir "$RUNNER_TEMP/bin"
       - name: Check the installed app
         run: |
