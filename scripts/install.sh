@@ -308,5 +308,6 @@ main () {
     fi
 }
 
-# everything runs from here, so a download cut short cannot run half of the script
-main "$@"
+# everything runs from here, so a download cut short cannot run half of the script;
+# ${1+"$@"} rather than "$@", which old versions of bash (macOS has 3.2) may treat as unbound under set -u
+main ${1+"$@"}

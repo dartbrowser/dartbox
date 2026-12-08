@@ -172,6 +172,7 @@ jobs:
       attestations: write
     outputs:
       published: ${{ steps.publish.outputs.published }}
+      version: ${{ steps.version.outputs.version }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -229,20 +230,52 @@ jobs:
           fi
 
   install:
+    # every push to main checks the installer of that commit against the latest release
     name: Install the release with the installer
     needs: release
-    if: ${{ needs.release.outputs.published == 'true' }}
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      attestations: read
+    env:
+      # with a token, gh is signed in, so the installer also checks the build attestation
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.release.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install DartBox as a user would
-        # with a token, gh is signed in, so the installer also checks the build attestation
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/install.sh --dir "$RUNNER_TEMP/Applications" --bin-dir "$RUNNER_TEMP/bin"
+      - name: Wait for the release to be the latest
+        run: |
+          for attempt in $(seq 1 30); do
+            url="$(curl -sSL -o /dev/null -w '%{url_effective}' "https://github.com/$GITHUB_REPOSITORY/releases/latest" || true)"
+            case "$url" in
+            */releases/tag/"v$VERSION") exit 0 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::the latest release is not v$VERSION ($url)"
+          exit 1
+      # macOS's own bash 3.2, which users get, not the newer bash Homebrew puts first on the PATH here
+      - name: Install DartBox as the website says
+        # piped into bash with no arguments, like curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
+        run: cat scripts/install.sh | /bin/bash
       - name: Check the installed app
+        run: |
+          installed="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/DartBox.app/Contents/Info.plist)"
+          echo "Installed DartBox $installed: $(command -v dartctl)"
+          [ "$installed" = "$VERSION" ] || { echo "::error::expected DartBox $VERSION, found $installed"; exit 1; }
+          dartctl --help > /dev/null
+      - name: Update over the installed app
+        run: cat scripts/install.sh | /bin/bash
+      - name: Uninstall
+        run: |
+          cat scripts/install.sh | /bin/bash -s -- --uninstall
+          [ ! -e /Applications/DartBox.app ] || { echo "::error::DartBox.app is still installed"; exit 1; }
+          [ ! -L /usr/local/bin/dartctl ] || { echo "::error::dartctl is still linked"; exit 1; }
+      - name: Install in other folders
+        run: /bin/bash scripts/install.sh --version "$VERSION" --dir "$RUNNER_TEMP/Applications" --bin-dir "$RUNNER_TEMP/bin"
+      - name: Check the app in other folders
         run: |
           "$RUNNER_TEMP/bin/dartctl" --help > /dev/null
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/Applications/DartBox.app/Contents/Info.plist"
