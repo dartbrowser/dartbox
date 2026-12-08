@@ -17,7 +17,8 @@ In scope:
   [security model](Documentation/SecurityModel.md) says it cannot;
 - a way around a Sandbox Mode rule, or a disposable run or session that keeps changes;
 - `dartctl` or the scripting interface acting on virtual machines it should not;
-- the build: `scripts/build_from_source.sh`, the published dependencies and their checks.
+- the build and the releases: `scripts/install.sh`, `scripts/build_from_source.sh`, the
+  published releases and dependencies, and their checksums and attestations.
 
 Vulnerabilities in QEMU, SPICE or Apple's frameworks belong to those projects; please report
 them there too, and tell us if DartBox needs a change.

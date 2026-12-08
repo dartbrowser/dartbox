@@ -20,7 +20,8 @@ versions of UTM.
 - **Settings → Sandbox** (`Platform/macOS/DartSandboxSettingsView.swift`).
 - **Stop All Virtual Machines** in the menu bar.
 - **dartctl** (`utmctl/DartCtlSessions.swift`): `session`, `screenshot`, `input` and `panic`.
-- **Building from source**: `scripts/build_from_source.sh`, `scripts/sign_mac.sh`,
+- **Installing and building**: the one-command installer `scripts/install.sh`, releases
+  published by the Build workflow, `scripts/build_from_source.sh`, `scripts/sign_mac.sh`,
   `scripts/dependencies_key.sh`, and the Dependencies workflow.
 - **Agent templates**: `templates/`, and `scripts/launchd/` for session cleanup.
 

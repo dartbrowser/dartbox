@@ -1,7 +1,11 @@
 # Building DartBox from source
 
-DartBox is distributed as source code. You build it on the Mac that runs it, which takes a
-few minutes with prebuilt dependencies, and you don't need an Apple Developer account.
+Most people should [install DartBox with one command](Install.md) instead: the installer
+downloads DartBox as GitHub Actions built it from this source.
+
+Build it yourself to check exactly what you run, to change it, or to sign it with your own
+certificate. It takes a few minutes with prebuilt dependencies, and you don't need an Apple
+Developer account.
 
 ## Requirements
 

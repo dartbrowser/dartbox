@@ -12,8 +12,8 @@ DartBox is made by [Dart Browser](https://dartbrowser.com/dartbox.html). It is b
 security model of [Dangerzone](https://dangerzone.rocks): treat what runs inside as
 hostile, isolate it, and keep nothing it touched.
 
-DartBox is published as source code: you build it on your own Mac with one command. No
-Apple Developer account is needed.
+Install it with one command. GitHub Actions builds DartBox from this public source code and
+attests every build, so you can check where your copy comes from; or build it yourself.
 
 ## What it does
 
@@ -40,14 +40,16 @@ Apple Developer account is needed.
 
 ## Quick start
 
-1. **Build and install DartBox** (details in [Building from source](Documentation/BuildFromSource.md),
-   also on [dartbrowser.com](https://dartbrowser.com/dartbox-build.html)):
+1. **Install DartBox** (macOS 12 or newer, Apple silicon or Intel):
 
    ```sh
-   git clone https://github.com/dartbrowser/dartbox.git
-   cd dartbox
-   ./scripts/build_from_source.sh --install
+   curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
    ```
+
+   The [installer](scripts/install.sh) downloads the latest release for your Mac, checks it,
+   puts DartBox in Applications and `dartctl` on your PATH. Run it again to update. See
+   [Installing DartBox](Documentation/Install.md), or [build it from source](Documentation/BuildFromSource.md)
+   if you prefer.
 
 2. **Make a template**: a virtual machine with your agent's tools installed, set up once
    with *Run and Save Changes*. See [Agent templates](Documentation/Templates.md).
@@ -74,13 +76,14 @@ Apple Developer account is needed.
 | gVisor inside a container, no network | A hardware virtual machine, offline or behind NAT and never bridged |
 | A fresh container for every document, removed afterwards | A disposable run or session for every task, discarded afterwards |
 | Only pixels come out of the sandbox | Only what you pull out with `dartctl` comes out: no clipboard, folders or devices are shared |
-| Container image built from public sources and signed | Dependencies built from public sources in CI, with checksums and build attestations, or built on your Mac |
+| Container image built from public sources and signed | DartBox and its dependencies built from public sources by GitHub Actions, with checksums and build attestations, or built on your Mac |
 
 DartBox uses no Dangerzone code. Read the [security model](Documentation/SecurityModel.md)
 for what DartBox protects against and what it does not.
 
 ## Documentation
 
+- [Installing DartBox](Documentation/Install.md)
 - [Building from source](Documentation/BuildFromSource.md)
 - [Agent templates](Documentation/Templates.md)
 - [Running AI agents](Documentation/Agents.md)
@@ -92,7 +95,11 @@ for what DartBox protects against and what it does not.
 
 DartBox is distributed under the [Apache License 2.0](LICENSE), like UTM. It is based on
 UTM, copyright © osy and the UTM contributors; see [NOTICE](NOTICE). The dependencies
-built by `scripts/build_dependencies.sh`, such as QEMU (GPL-2.0), keep their own licenses.
+built by `scripts/build_dependencies.sh`, such as QEMU (GPL-2.0), keep their own licenses;
+the [DartBox terms](https://dartbrowser.com/dartbox-terms.html) explain how to get their
+source code for a release.
+
+DartBox collects nothing about you: see the [DartBox privacy notice](https://dartbrowser.com/dartbox-privacy.html).
 
 DartBox is not affiliated with or endorsed by the UTM project or by the Freedom of the
 Press Foundation, which makes Dangerzone. UTM and Dangerzone are trademarks of their
