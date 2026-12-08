@@ -23,7 +23,8 @@ versions of UTM.
 - **Installing and building**: the one-command installer `scripts/install.sh`, releases
   published by the Build workflow, `scripts/build_from_source.sh`, `scripts/sign_mac.sh`,
   `scripts/dependencies_key.sh`, and the Dependencies workflow.
-- **Agent templates**: `templates/`, and `scripts/launchd/` for session cleanup.
+- **Agent templates**: `scripts/ubuntu-template.sh`, which makes an Ubuntu template from the newest
+  Ubuntu cloud image in one command, `templates/`, and `scripts/launchd/` for session cleanup.
 
 ## Changed
 

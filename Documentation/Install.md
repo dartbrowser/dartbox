@@ -32,6 +32,19 @@ profile.
 Every release is built by the [Build workflow](../.github/workflows/build.yml) from the public
 source, as described in the [release guide](Release.md).
 
+## Next: Ubuntu for your agents
+
+A second command gives DartBox a template to make agent sessions from. It downloads the
+newest Ubuntu LTS for your Mac's processor straight from Ubuntu's servers and sets it up in a
+few minutes:
+
+```sh
+curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
+```
+
+See [Agent templates](Templates.md) for what it does, its options (a desktop, another Ubuntu
+release) and other guests, then [Running AI agents](Agents.md).
+
 ## Options
 
 Put options after `bash -s --`:

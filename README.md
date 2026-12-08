@@ -51,8 +51,16 @@ attests every build, so you can check where your copy comes from; or build it yo
    [Installing DartBox](Documentation/Install.md), or [build it from source](Documentation/BuildFromSource.md)
    if you prefer.
 
-2. **Make a template**: a virtual machine with your agent's tools installed, set up once
-   with *Run and Save Changes*. See [Agent templates](Documentation/Templates.md).
+2. **Get Ubuntu for your agents**:
+
+   ```sh
+   curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
+   ```
+
+   The [script](scripts/ubuntu-template.sh) downloads the newest Ubuntu LTS for your Mac's
+   processor from Ubuntu's own servers, checks it, and makes the template *Ubuntu Agent*,
+   which sets itself up in a few minutes. Add `-s -- --desktop` after `bash` for a desktop.
+   See [Agent templates](Documentation/Templates.md), also for Windows and macOS guests.
 
 3. **Give an agent a session**:
 

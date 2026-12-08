@@ -35,12 +35,19 @@ jobs:
         run: |
           bash -n scripts/build_from_source.sh
           bash -n scripts/install.sh
+          bash -n scripts/ubuntu-template.sh
+          bash -n templates/ubuntu/prepare-template.sh
           sh -n scripts/sign_mac.sh
           sh -n scripts/dependencies_key.sh
           ./scripts/dependencies_key.sh
           if command -v shellcheck >/dev/null; then
-            shellcheck --severity=error scripts/install.sh scripts/build_from_source.sh
+            shellcheck --severity=error scripts/install.sh scripts/build_from_source.sh scripts/ubuntu-template.sh templates/ubuntu/prepare-template.sh
           fi
+      - name: Test the Ubuntu template script
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyyaml
+          "$RUNNER_TEMP/venv/bin/python" Tests/Scripts/test_ubuntu_template.py
 
   build:
     name: Build DartBox (${{ matrix.arch }})
@@ -279,3 +286,21 @@ jobs:
         run: |
           "$RUNNER_TEMP/bin/dartctl" --help > /dev/null
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/Applications/DartBox.app/Contents/Info.plist"
+      # the newest Ubuntu from Ubuntu's servers, its checksum and the setup disk, with macOS's own
+      # bash, awk and hdiutil; making the template itself needs a person to let Terminal control DartBox
+      - name: Get the newest Ubuntu ready for a template
+        run: /bin/bash scripts/ubuntu-template.sh --prepare-only
+      - name: Check the setup disk
+        run: |
+          iso="$HOME/Library/Caches/DartBox/Ubuntu/dartbox-setup.iso"
+          mnt="$(mktemp -d)"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mnt" "$iso" > /dev/null
+          ls -l "$mnt"
+          diskutil info "$mnt" | grep -i 'volume name'
+          head -1 "$mnt/user-data" | grep -qx '#cloud-config'
+          grep -q '^instance-id: dartbox-' "$mnt/meta-data"
+          if command -v ruby > /dev/null; then
+            ruby -ryaml -e 'c = YAML.load_file(ARGV[0]); %w[write_files runcmd power_state].each { |k| abort("no #{k}") unless c[k] }; puts "user-data is valid YAML"' "$mnt/user-data"
+          fi
+          hdiutil detach "$mnt" > /dev/null
+          ls -l "$HOME/Library/Caches/DartBox/Ubuntu/"

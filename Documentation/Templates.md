@@ -12,6 +12,54 @@ menu), or from Terminal:
 dartctl start "Ubuntu Agent" --persistent
 ```
 
+## Ubuntu in one command
+
+```sh
+curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
+```
+
+[`ubuntu-template.sh`](../scripts/ubuntu-template.sh) makes the template *Ubuntu Agent*:
+
+1. It asks Ubuntu which release is the newest LTS, and downloads Ubuntu's official cloud
+   image for your Mac's processor, ARM64 on Apple silicon or AMD64 on Intel, from
+   [cloud-images.ubuntu.com](https://cloud-images.ubuntu.com/). It checks the download
+   against the `SHA256SUMS` Ubuntu publishes next to it. Nothing comes from anywhere else.
+2. It imports the image into DartBox with a 64 GB disk (only what Ubuntu uses takes space on
+   your Mac), 4 GB of memory and 4 cores, and a small setup disk for cloud-init.
+3. The template starts once, keeping its changes. Ubuntu updates itself and runs
+   [`prepare-template.sh`](../templates/ubuntu/prepare-template.sh), which installs the QEMU
+   guest agent and common tools and creates the `agent` account, then switches itself off.
+   This takes about 5 to 10 minutes; you can watch it in the template's window.
+4. A disposable session checks that the template works, and is destroyed.
+
+macOS asks once whether Terminal may control DartBox: allow it. Options go after
+`bash -s --`, for example `curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash -s -- --desktop`:
+
+| Option | What it does |
+| --- | --- |
+| `--desktop` | Also install Ubuntu's desktop and log the agent in to it, for agents that work from screenshots. Takes about 20 minutes |
+| `--release latest` | The newest Ubuntu release, LTS or not. Or a version, such as `--release 24.04` |
+| `--name NAME` | Another name than *Ubuntu Agent* |
+| `--memory MIB`, `--cpus N`, `--disk GIB` | Size of the template and its sessions: 4096, 4 and 64 by default |
+
+Run it again when a newer Ubuntu comes out, with another `--name` or after deleting the old
+template.
+
+## Add your agent's tools
+
+Start the template keeping its changes, install what your agent needs, and shut it down
+cleanly:
+
+```sh
+dartctl start "Ubuntu Agent" --persistent
+dartctl session wait "Ubuntu Agent"
+dartctl exec "Ubuntu Agent" --cmd /usr/bin/sudo -u agent -i bash -c 'npm install --global my-agent'
+dartctl stop "Ubuntu Agent" --request
+```
+
+Log in to nothing and store no secrets in a template: see [Secrets](Agents.md#secrets).
+Sessions created afterwards start from the new version.
+
 ## Which kind of template
 
 | Guest | Backend | How agents use it |
@@ -23,7 +71,10 @@ dartctl start "Ubuntu Agent" --persistent
 The commands that run in the guest need the QEMU guest agent, which only the QEMU backend
 provides. When you create a Linux virtual machine, leave *Use Apple Virtualization* off.
 
-## Ubuntu template
+## Ubuntu template by hand
+
+The steps the one command takes for you, with Ubuntu's server installer instead of its cloud
+image.
 
 1. Download [Ubuntu Server](https://ubuntu.com/download/server) for your Mac: ARM64 on Apple
    silicon, AMD64 on Intel.
@@ -46,7 +97,8 @@ provides. When you create a Linux virtual machine, leave *Use Apple Virtualizati
    machine identity so every session gets its own:
 
    ```sh
-   dartctl file push "Ubuntu Agent" /root/prepare-template.sh < templates/ubuntu/prepare-template.sh
+   curl -fsSL https://raw.githubusercontent.com/dartbrowser/dartbox/main/templates/ubuntu/prepare-template.sh \
+       | dartctl file push "Ubuntu Agent" /root/prepare-template.sh
    dartctl exec "Ubuntu Agent" --cmd /bin/bash /root/prepare-template.sh
    ```
 

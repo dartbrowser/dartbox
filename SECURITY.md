@@ -18,7 +18,9 @@ In scope:
 - a way around a Sandbox Mode rule, or a disposable run or session that keeps changes;
 - `dartctl` or the scripting interface acting on virtual machines it should not;
 - the build and the releases: `scripts/install.sh`, `scripts/build_from_source.sh`, the
-  published releases and dependencies, and their checksums and attestations.
+  published releases and dependencies, and their checksums and attestations;
+- `scripts/ubuntu-template.sh` and the templates it makes, such as a way to make it use an
+  image that Ubuntu did not publish.
 
 Vulnerabilities in QEMU, SPICE or Apple's frameworks belong to those projects; please report
 them there too, and tell us if DartBox needs a change.

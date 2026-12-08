@@ -199,6 +199,7 @@ install_dartbox () {
     else
         say "  Command line tool:    \"$target/Contents/MacOS/dartctl\" --help"
     fi
+    say "  Ubuntu for agents:    curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash"
     say "  Run AI agents in it:  https://github.com/$REPOSITORY/blob/main/Documentation/Agents.md"
     say "  Update later by running the same command again."
     say "  Privacy: https://dartbrowser.com/dartbox-privacy.html  Terms: https://dartbrowser.com/dartbox-terms.html"
