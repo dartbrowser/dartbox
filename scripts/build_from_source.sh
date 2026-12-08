@@ -11,12 +11,15 @@
 #                            auto      download, or build when none are published
 #       --tools            Install the Homebrew and Python packages needed to build the
 #                          dependencies (only used when they are built here).
+#       --deps-only        Stop once the dependencies are ready, without building the app.
 #   -o, --output DIR       Where to put DartBox.app. Default: ./build
 #   -i, --install          Copy DartBox.app to /Applications when done.
 #   -t, --team TEAM_ID     Sign with your own certificate instead of an ad-hoc signature.
 #   -s, --identity NAME    Certificate to sign with. Default: "Apple Development".
 #   -h, --help             Show this help.
 #
+# Most people do not need this: the installer downloads DartBox built by GitHub Actions,
+#   curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
 # See Documentation/BuildFromSource.md. Part of DartBox, licensed under the Apache License 2.0.
 
 set -e
@@ -25,6 +28,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ARCH="$(uname -m)"
 DEPS="download"
 TOOLS=0
+DEPS_ONLY=0
 OUTPUT="$ROOT/build"
 INSTALL=0
 TEAM_ID=""
@@ -35,13 +39,14 @@ PYTHON_PACKAGES="six pyparsing pyyaml setuptools distlib mako"
 
 bold () { printf '\033[1m%s\033[0m\n' "$*"; }
 fail () { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
-usage () { sed -n '3,20p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage () { sed -n '3,24p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 while [ $# -gt 0 ]; do
     case "$1" in
     -a|--arch) ARCH="$2"; shift ;;
     -d|--deps) DEPS="$2"; shift ;;
     --tools) TOOLS=1 ;;
+    --deps-only) DEPS_ONLY=1 ;;
     -o|--output) OUTPUT="$2"; shift ;;
     -i|--install) INSTALL=1 ;;
     -t|--team) TEAM_ID="$2"; shift ;;
@@ -168,6 +173,11 @@ elif ! download_dependencies; then
     else
         fail "Run again with --deps build to build the dependencies from source, or with --deps auto."
     fi
+fi
+if [ "$DEPS_ONLY" -eq 1 ]; then
+    bold "==> Done"
+    echo "Dependencies: $SYSROOT"
+    exit 0
 fi
 
 # --- 3. Build the app ----------------------------------------------------------

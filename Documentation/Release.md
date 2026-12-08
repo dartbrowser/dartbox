@@ -1,36 +1,46 @@
 # Release guide
 
-DartBox is released as source code: a release is a git tag and a GitHub release with notes.
-There is no DMG to sign, notarize or upload. Users build the tag with
-`./scripts/build_from_source.sh`.
+A DartBox release is a GitHub release with DartBox built for Apple silicon and Intel Macs,
+its checksums and build attestations. The [installer](Install.md) downloads the latest one.
+The [Build workflow](../.github/workflows/build.yml) publishes releases by itself; nobody
+uploads anything by hand.
 
-## Before a release
+## How a release is made
 
-1. Make sure the Build workflow passes on `main`.
-2. Make sure prebuilt dependencies exist for the release's source tree, so users can build
-   it in minutes:
+On every push to `main`, the Build workflow:
 
-   ```sh
-   gh release view "deps-$(./scripts/dependencies_key.sh)"
-   ```
+1. builds DartBox for `arm64` and `x86_64` with `scripts/build_from_source.sh` on GitHub's
+   Xcode 27 runner image, with the dependencies the [Dependencies workflow](../.github/workflows/dependencies.yml)
+   published (or builds them itself when there are none yet);
+2. launches the Apple silicon build and checks that it keeps running, and runs the unit tests;
+3. if `MARKETING_VERSION` in [Build.xcconfig](../Build.xcconfig) has no release yet, publishes
+   the release `vX.Y.Z` with `DartBox-macos-arm64.zip`, `DartBox-macos-x86_64.zip`,
+   `SHA256SUMS` and a build provenance attestation of each zip, and marks it as the latest;
+4. installs that release with `scripts/install.sh`, as a user would.
 
-   If not, run the Dependencies workflow (Actions → Dependencies → Run workflow) and wait
-   for it.
+A version is published once. Pushes that do not change `MARKETING_VERSION` build and test, but
+publish nothing.
 
-While the repository is private, the macOS jobs of both workflows (building DartBox and its
-dependencies) run only when started by hand with Run workflow, because GitHub bills macOS
-minutes for private repositories. Once the repository is public, they also run on every push
-to `main`, at no cost. Build provenance attestations are made only in a public repository.
+Releases are not marked as pre-releases, even below 1.0, because GitHub's "latest release",
+which the installer downloads, skips pre-releases. The `deps-<key>` releases of the
+Dependencies workflow are pre-releases, so they never become the latest.
+
+While the repository is private, the macOS jobs of both workflows run only when started by
+hand with Run workflow, because GitHub bills macOS minutes for private repositories. Once the
+repository is public, they run on every push to `main` at no cost. Build provenance
+attestations and releases are made only in a public repository.
 
 ## Making a release
 
-1. In [Build.xcconfig](../Build.xcconfig), bump `MARKETING_VERSION` following
+1. Write the notes in `Documentation/Releases/vX.Y.Z.md`, in the format below. The workflow
+   adds an "Install or update" section.
+2. In [Build.xcconfig](../Build.xcconfig), raise `MARKETING_VERSION` following
    [semantic versioning](https://semver.org) and `CURRENT_PROJECT_VERSION` by 1.
-2. Commit only that change as `project: bumped version`, and tag the commit `vX.Y.Z` to
-   match `MARKETING_VERSION`.
-3. Push the commit and the tag.
-4. On GitHub, create a release from the tag, titled `vX.Y.Z`, with notes in the format below.
-   Mark it as a pre-release while DartBox is below 1.0.
+3. Commit both as `project: bumped version` and push to `main`.
+4. Follow the Build workflow. When it is green, the release is out and the installer gets it.
+
+If the build fails, fix it and push again: the version is still unreleased, so the next green
+build publishes it.
 
 ## Release notes
 
@@ -52,8 +62,4 @@ parses them to do so (see [UTMReleaseHelper.swift](../Platform/UTMReleaseHelper.
 
 ## Changes
 * Component: What changed (#issue)
-
-## Building
-* Build this release with `git checkout vX.Y.Z && ./scripts/build_from_source.sh --install`.
-  See [Building from source](https://github.com/dartbrowser/dartbox/blob/main/Documentation/BuildFromSource.md).
 ```

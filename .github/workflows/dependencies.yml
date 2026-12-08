@@ -23,7 +23,8 @@ permissions:
 jobs:
   sysroot:
     name: Publish dependencies (${{ matrix.arch }})
-    runs-on: ${{ vars.RUNNER_IMAGE || 'macos-26' }}
+    # the same Xcode 27 image as the app build: DartBox uses the macOS 27 SDK
+    runs-on: ${{ vars.RUNNER_IMAGE || 'xcode-27' }}
     # macOS runners are free for public repositories only, so a private one runs this job on request
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     timeout-minutes: 360
