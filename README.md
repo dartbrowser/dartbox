@@ -32,7 +32,8 @@ attests every build, so you can check where your copy comes from; or build it yo
   when the agent is done. Run as many side by side as your Mac can hold (Apple allows two
   macOS guests at a time).
 - **Computer use.** `dartctl screenshot`, `dartctl input type` and `dartctl input click`
-  let an agent that works from screenshots drive any guest, including macOS and Windows.
+  let an agent that works from screenshots drive any guest with a desktop: macOS, Windows,
+  or the desktop version of the Ubuntu template.
 - **Kill switch.** *Stop All Virtual Machines* in the menu bar, or `dartctl panic`, stops
   every guest at once and destroys every session.
 - **Any guest UTM runs.** Linux, Windows and macOS (on Apple silicon), virtualized at near
@@ -59,8 +60,10 @@ attests every build, so you can check where your copy comes from; or build it yo
 
    The [script](scripts/ubuntu-template.sh) downloads the newest Ubuntu LTS for your Mac's
    processor from Ubuntu's own servers, checks it, and makes the template *Ubuntu Agent*,
-   which sets itself up in a few minutes. Add `-s -- --desktop` after `bash` for a desktop.
-   See [Agent templates](Documentation/Templates.md), also for Windows and macOS guests.
+   which sets itself up in a few minutes. It has no desktop, since most agents work in a
+   terminal; for agents that use the screen, add `-s -- --desktop` after `bash` to get the
+   desktop version. See [Agent templates](Documentation/Templates.md), also for Windows and
+   macOS guests.
 
 3. **Give an agent a session**:
 

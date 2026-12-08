@@ -50,7 +50,15 @@ that it is a session: `session destroy` refuses to delete anything else.
 
 ## Agents that use the screen
 
-Agents that work from screenshots, such as computer use models, can drive any guest:
+Agents that work from screenshots, such as computer use models, can drive any guest. Give
+them one with a desktop: the desktop version of the [Ubuntu template](Templates.md#ubuntu-in-one-command),
+or a Windows or macOS template.
+
+```sh
+curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash -s -- --desktop
+```
+
+Then, in a session:
 
 ```sh
 dartctl screenshot "$SESSION" > screen.png

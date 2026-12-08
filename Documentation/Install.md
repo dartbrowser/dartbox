@@ -42,8 +42,9 @@ few minutes:
 curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
 ```
 
-See [Agent templates](Templates.md) for what it does, its options (a desktop, another Ubuntu
-release) and other guests, then [Running AI agents](Agents.md).
+The template has no desktop, since most agents work in a terminal; agents that use the screen
+get the desktop version with `bash -s -- --desktop`. See [Agent templates](Templates.md) for
+what it does, its other options and other guests, then [Running AI agents](Agents.md).
 
 ## Options
 

@@ -32,12 +32,21 @@ curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
    This takes about 5 to 10 minutes; you can watch it in the template's window.
 4. A disposable session checks that the template works, and is destroyed.
 
-macOS asks once whether Terminal may control DartBox: allow it. Options go after
-`bash -s --`, for example `curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash -s -- --desktop`:
+macOS asks once whether Terminal may control DartBox: allow it.
+
+The template has no desktop: most agents work in a terminal, and sessions start faster and
+use less memory without one. For agents that use the screen, make the desktop version, which
+adds Ubuntu's desktop and logs the agent in to it:
+
+```sh
+curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash -s -- --desktop
+```
+
+Options go after `bash -s --`, like `--desktop` above:
 
 | Option | What it does |
 | --- | --- |
-| `--desktop` | Also install Ubuntu's desktop and log the agent in to it, for agents that work from screenshots. Takes about 20 minutes |
+| `--desktop` | The desktop version, for agents that use the screen: also install Ubuntu's desktop and log the agent in to it. Takes about 20 minutes |
 | `--release latest` | The newest Ubuntu release, LTS or not. Or a version, such as `--release 24.04` |
 | `--name NAME` | Another name than *Ubuntu Agent* |
 | `--memory MIB`, `--cpus N`, `--disk GIB` | Size of the template and its sessions: 4096, 4 and 64 by default |

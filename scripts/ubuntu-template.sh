@@ -6,7 +6,7 @@
 #
 # Options go after "bash -s --", for example: curl -fsSL ... | bash -s -- --desktop
 #
-#   --desktop         Also install Ubuntu's desktop, for agents that work from screenshots.
+#   --desktop         The desktop version, for agents that use the screen: adds Ubuntu's desktop.
 #   --release WHICH   lts: the newest Ubuntu LTS (the default). latest: the newest Ubuntu
 #                     release, LTS or not. Or a version, such as 26.04.
 #   --name NAME       Name of the template (default: Ubuntu Agent).
