@@ -1,6 +1,6 @@
 # DartBox
 
-[![Lifetime downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fdartbrowser.com%2Fdartbox%2Fdownloads.json&logo=github&cacheSeconds=300)](https://github.com/dartbrowser/dartbox/releases)
+[![Lifetime downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fdartbrowser.com%2Fdartbox%2Fdownloads.json&logo=github&cacheSeconds=300)](https://dartbrowser.com/#downloads)
 
 **Disposable computers for AI agents, on the Mac you already have.**
 
